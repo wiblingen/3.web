@@ -5,89 +5,56 @@ require_once $_SERVER['DOCUMENT_ROOT'].'/mmdvmhost/tools.php';        // MMDVMDa
 require_once $_SERVER['DOCUMENT_ROOT'].'/config/version.php';
 
 // Sanity Check that this file has been opened correctly
-if ($_SERVER["PHP_SELF"] == "/admin/live_log.php") {
+if ($_SERVER["PHP_SELF"] != "/admin/live_log.php") die();
 
-    // Sanity Check Passed.
-    header('Cache-Control: no-cache');
+$curDateStr = gmdate('Y-m-d');
+$logFiles = [
+    "MMDVMHost"     => "/var/log/pi-star/MMDVM-{$curDateStr}.log",
+    "DMRGateway"    => "/var/log/pi-star/DMRGateway-{$curDateStr}.log",
+    "YSFGateway"    => "/var/log/pi-star/YSFGateway-{$curDateStr}.log",
+    "DGIdGateway"   => "/var/log/pi-star/DGIdGateway-{$curDateStr}.log",
+    "ircDDBGateway" => "/var/log/pi-star/ircDDBGateway-{$curDateStr}.log",
+    "P25Gateway"    => "/var/log/pi-star/P25Gateway-{$curDateStr}.log",
+    "NXDNGateway"   => "/var/log/pi-star/NXDNGateway-{$curDateStr}.log",
+    "DAPNETGateway" => "/var/log/pi-star/DAPNETGateway-{$curDateStr}.log",
+    "DMR2NXDN"      => "/var/log/pi-star/DMR2NXDN-{$curDateStr}.log",
+    "DMR2YSF"       => "/var/log/pi-star/DMR2YSF-{$curDateStr}.log",
+    "YSF2DMR"       => "/var/log/pi-star/YSF2DMR-{$curDateStr}.log",
+    "YSF2NXDN"      => "/var/log/pi-star/YSF2NXDN-{$curDateStr}.log",
+    "YSF2P25"       => "/var/log/pi-star/YSF2P25-{$curDateStr}.log",
+    "APRSGateway"   => "/var/log/pi-star/APRSGateway-{$curDateStr}.log",
+];
 
-    if (!isset($_GET['ajax'])) {
-	unset($_SESSION['offset']);
-	//$_SESSION['offset'] = 0;
-    }
+// Sanity Check Passed.
+header('Cache-Control: no-cache');
 
-    if (!isset($_GET['log'])) {
-	$log = "";
-    } else {
-	$log = $_GET['log'];
-    }
+$log = $_GET['log'] ?? '';
+$logfile = $logFiles[$log] ?? null;
 
-    switch ($log) {
-	case "MMDVMHost":
-	    $logfile = "/var/log/pi-star/MMDVM-".gmdate('Y-m-d').".log";
-	    break;
-	case "DMRGateway":
-	    $logfile = "/var/log/pi-star/DMRGateway-".gmdate('Y-m-d').".log";
-	    break;
-	case "YSFGateway":
-	    $logfile = "/var/log/pi-star/YSFGateway-".gmdate('Y-m-d').".log";
-	    break;
-	case "DGIdGateway":
-	    $logfile = "/var/log/pi-star/DGIdGateway-".gmdate('Y-m-d').".log";
-	    break;
-	case "ircDDBGateway":
-	    $logfile = "/var/log/pi-star/ircDDBGateway-".gmdate('Y-m-d').".log";
-	    break;
-	case "P25Gateway":
-	    $logfile = "/var/log/pi-star/P25Gateway-".gmdate('Y-m-d').".log";
-	    break;
-	case "NXDNGateway":
-	    $logfile = "/var/log/pi-star/NXDNGateway-".gmdate('Y-m-d').".log";
-	    break;
-	case "DAPNETGateway":
-	    $logfile = "/var/log/pi-star/DAPNETGateway-".gmdate('Y-m-d').".log";
-	    break;
-	case "DMR2NXDN":
-	    $logfile = "/var/log/pi-star/DMR2NXDN-".gmdate('Y-m-d').".log";
-	    break;
-	case "DMR2YSF":
-	    $logfile = "/var/log/pi-star/DMR2YSF-".gmdate('Y-m-d').".log";
-	    break;
-	case "YSF2DMR":
-	    $logfile = "/var/log/pi-star/YSF2DMR-".gmdate('Y-m-d').".log";
-	    break;
-	case "YSF2NXDN":
-	    $logfile = "/var/log/pi-star/YSF2NXDN-".gmdate('Y-m-d').".log";
-	    break;
-	case "YSF2P25":
-	    $logfile = "/var/log/pi-star/YSF2P25-".gmdate('Y-m-d').".log";
-	    break;
-	case "APRSGateway":
-	    $logfile = "/var/log/pi-star/APRSGateway-".gmdate('Y-m-d').".log";
-	    break;
-    }
+if (!isset($_GET['ajax'])) {
+    unset($_SESSION['logviewer'][$log]);
+} else {
+    // ajax
+    if (empty($logfile) || !file_exists($logfile)) exit();
 
-    if (isset($_GET['ajax'])) {
-	if (empty($logfile) || !file_exists($logfile)) {
-	    exit();
-	}
+    $handle = fopen($logfile, 'rb');
+    if (!$handle) exit();
 
-	$handle = fopen($logfile, 'rb');
-	if (isset($_SESSION['offset'])) {
-	    fseek($handle, 0, SEEK_END);
-	    if ($_SESSION['offset'] > ftell($handle)) { //log rotated/truncated
-		$_SESSION['offset'] = 0; //continue at beginning of the new log
-	    }
-	    $data = stream_get_contents($handle, -1, $_SESSION['offset']);
-	    $data = wordwrap($data, "200", "\n");
-	    $_SESSION['offset'] += strlen($data);
-	    echo nl2br($data);
-	}
-	else {
-	    fseek($handle, 0, SEEK_END);
-	    $_SESSION['offset'] = ftell($handle);
-	}
-	exit();
-    }
+    fseek($handle, 0, SEEK_END);
+    $logLen = ftell($handle);
+    $curOffset = $_SESSION['logviewer'][$log]['offset'] ?? 0;
+
+    if ($curOffset > $logLen) $curOffset = 0;  //log rotated/truncated => continue at beginning of the new log
+
+    $data = stream_get_contents($handle, null, $curOffset);
+    $data = wordwrap($data, 200, "\n");
+    echo nl2br($data);
+
+    $_SESSION['logviewer'][$log]['offset'] = $logLen;  // save new offset
+
+    fclose($handle);
+    exit();
+}
 ?>
   <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -132,9 +99,9 @@ if ($_SERVER["PHP_SELF"] == "/admin/live_log.php") {
   </head>
   <body>
       <div class="container">
-	  <div class="header">
-	      <div class="SmallHeader shLeft">Hostname: <?php echo exec('cat /etc/hostname'); ?></div>
-		  <?php if ($_SESSION['CURRENT_PROFILE']) { ?><div class="SmallHeader shLeft noMob"> | <?php echo __( 'Current Profile' ).": ";?> <?php echo $_SESSION['CURRENT_PROFILE']; ?></div><?php } ?>
+          <div class="header">
+              <div class="SmallHeader shLeft">Hostname: <?php echo exec('cat /etc/hostname'); ?></div>
+                  <?php if ($_SESSION['CURRENT_PROFILE']) { ?><div class="SmallHeader shLeft noMob"> | <?php echo __( 'Current Profile' ).": ";?> <?php echo $_SESSION['CURRENT_PROFILE']; ?></div><?php } ?>
               <div class="SmallHeader shRight">
                 <div id="CheckUpdate">
                 <?php
@@ -142,9 +109,9 @@ if ($_SERVER["PHP_SELF"] == "/admin/live_log.php") {
                 ?>
                 </div><br />
               </div>
-	      <h1>WPSD <?php echo __(( 'Dashboard' )) . " - ".__( 'Log Viewer' );?></h1>
-	      <p>
-		  <div class="navbar">
+              <h1>WPSD <?php echo __(( 'Dashboard' )) . " - ".__( 'Log Viewer' );?></h1>
+              <p>
+                  <div class="navbar">
               <script type= "text/javascript">
               window.time_format = '<?php echo constant("TIME_FORMAT"); ?>';
               function reloadDateTime(){
@@ -156,19 +123,19 @@ if ($_SERVER["PHP_SELF"] == "/admin/live_log.php") {
               <div class="headerClock">
                 <span id="timer"></span>
             </div>
-		      <a class="menuconfig" href="/admin/configure.php"><?php echo __( 'Configuration' );?></a>
-		      <a class="menubackup" href="/admin/config_backup.php"><?php echo __( 'Backup/Restore' );?></a>
-		      <a class="menupower" href="/admin/power.php"><?php echo __( 'Power' );?></a>
-		      <a class="menuadmin" href="/admin/"><?php echo __( 'Admin' );?></a>
-		      <?php if (file_exists("/etc/dstar-radio.mmdvmhost")) { ?>
-		      <a class="menulive" href="/live/">Live Caller</a>
-		      <?php } ?>
-		      <a class="menudashboard" href="/"><?php echo __( 'Dashboard' );?></a>
-		  </div>
-	      </p>
-	  </div>
-	  <div class="contentwide">
-	      <table width="100%">
+                      <a class="menuconfig" href="/admin/configure.php"><?php echo __( 'Configuration' );?></a>
+                      <a class="menubackup" href="/admin/config_backup.php"><?php echo __( 'Backup/Restore' );?></a>
+                      <a class="menupower" href="/admin/power.php"><?php echo __( 'Power' );?></a>
+                      <a class="menuadmin" href="/admin/"><?php echo __( 'Admin' );?></a>
+                      <?php if (file_exists("/etc/dstar-radio.mmdvmhost")) { ?>
+                      <a class="menulive" href="/live/">Live Caller</a>
+                      <?php } ?>
+                      <a class="menudashboard" href="/"><?php echo __( 'Dashboard' );?></a>
+                  </div>
+              </p>
+          </div>
+          <div class="contentwide">
+              <table width="100%">
 
   <?php if (!isset($_GET['log'])) { ?>
   <tr><th colspan="2"><?php echo __( 'Log Viewer' );?></th></tr>
@@ -191,7 +158,7 @@ if ($_SERVER["PHP_SELF"] == "/admin/live_log.php") {
         <option name="YSF2P25">YSF2P25</option>
         <option name="YSFGateway">YSFGateway</option>
     </select>
-    <input type="submit" name="sumbit" value="Select" />
+    <input type="submit" name="" value="Select" />
   </form>
   </td>
    <td>
@@ -205,48 +172,36 @@ if ($_SERVER["PHP_SELF"] == "/admin/live_log.php") {
   </div>
   </body>
   <?php } else { ?>
-  <tr><th colspan=2"><?php echo __( 'Log Viewer' ); echo " - $log";?></th></tr>
+  <tr><th colspan="2"><?php echo __( 'Log Viewer' ); echo " - $log";?></th></tr>
   <tr><td>
   <form method="get">
   <b>Select a log to view:</b>
     <select name="log" value="log">
-	<option name="MMDVMHost" <?php if ($log == "MMDVMHost") { echo "selected='selected'"; } ?>>MMDVMHost</option>
-        <option name="ircDDBGateway" <?php if ($log == "ircDDBGateway") { echo "selected='selected'"; } ?>>ircDDBGateway</option>
-        <option name="DMRGateway" <?php if ($log == "DMRGateway") { echo "selected='selected'"; } ?>>DMRGateway</option>
-        <option name="YSFGateway" <?php if ($log == "YSFGateway") { echo "selected='selected'"; } ?>>YSFGateway</option>
-        <option name="DGIdGateway" <?php if ($log == "DGIdGateway") { echo "selected='selected'"; } ?>>DGIdGateway</option>
-        <option name="P25Gateway" <?php if ($log == "P25Gateway") { echo "selected='selected'"; } ?>>P25Gateway</option>
-        <option name="NXDNGateway" <?php if ($log == "NXDNGateway") { echo "selected='selected'"; } ?>>NXDNGateway</option>
-        <option name="DAPNETGateway" <?php if ($log == "DAPNETGateway") { echo "selected='selected'"; } ?>>DAPNETGateway</option>
-        <option name="DMR2NXDN" <?php if ($log == "DMR2NXDN") { echo "selected='selected'"; } ?>>DMR2NXDN</option>
-        <option name="DMR2YSF" <?php if ($log == "DMR2YSF") { echo "selected='selected'"; } ?>>DMR2YSF</option>
-        <option name="YSF2DMR" <?php if ($log == "YSF2DMR") { echo "selected='selected'"; } ?>>YSF2DMR</option>
-        <option name="YSF2NXDN" <?php if ($log == "YSF2NXDN") { echo "selected='selected'"; } ?>>YSF2NXDN</option>
-        <option name="YSF2P25" <?php if ($log == "YSF2P25") { echo "selected='selected'"; } ?>>YSF2P25</option>
-        <option name="APRSGateway" <?php if ($log == "APRSGateway") { echo "selected='selected'"; } ?>>APRSGateway</option>
+      <?php foreach ($logFiles as $logName => $logFilename) { ?>
+        <option name="<?=$logName?>" <?php if ($log == $logName) { echo "selected='selected'"; } ?>><?=$logName?></option>
+      <?php } ?>
     </select>
-    <input type="submit" name="sumbit" value="Select" />
+    <input type="submit" name="" value="Select" />
   </form>
   </td>
   <td>
    <?php if (file_exists($logfile)) { ?>
-   <button class="button" onclick="location.href='/admin/download_log.php?log=<?php echo $log;?>'" style="margin:2px 5px;">Download This Log</button>
+   <button class="button" onclick="location.href='/admin/download_log.php?log=<?=$log?>'" style="margin:2px 5px;">Download This Log</button>
    <?php } ?>
    <button class="button" onclick="location.href='/admin/download_all_logs.php'" style="margin:2px 5px;">Download All Logs</button>
   </td>
   </tr>
-
-		    <?php
-		    if (!file_exists($logfile)) {
-			print '<tr><td colspan="2"><div id="tail">';
-			print "<p><b>File `$logfile` not found!</b></p>";
-		    } else {
-		    ?>
-		  <tr><td colspan="2" align="left"><div id="tail">Log viewer will populate once there is modem/network/RF activity. Please wait...<br />
-		  </div></td></tr>
-		    <?php } ?>
-	      </table>
-	  </div>
+                    <?php
+                    if (!file_exists($logfile)) {
+                        print '<tr><td colspan="2"><div id="tail">';
+                        print "<p><b>File `$logfile` not found!</b></p>";
+                    } else {
+                    ?>
+                  <tr><td colspan="2" align="left"><div id="tail">Loading, please wait...<br />
+                  </div></td></tr>
+                    <?php } ?>
+              </table>
+          </div>
 <?php include $_SERVER['DOCUMENT_ROOT'].'/includes/footer.php'; ?>
       </div>
   </body>
@@ -254,4 +209,3 @@ if ($_SERVER["PHP_SELF"] == "/admin/live_log.php") {
 
 <?php
     }
-}
