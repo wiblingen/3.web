@@ -31,6 +31,23 @@ header('Cache-Control: no-cache');
 $log = $_GET['log'] ?? '';
 $logfile = $logFiles[$log] ?? null;
 
+if (isset($_GET['download'])) {
+    header('Pragma: public');
+    header('Expires: 0');
+    header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
+    header('Cache-Control: private', false);
+    header('Content-Type: text/plain');
+    header('Content-Disposition: attachment; filename="WPSD_' . basename($logfile) . '";');
+    header('Content-Length: ' . filesize($logfile));
+    header('Accept-Ranges: bytes');
+
+    set_time_limit(0);
+    $file = @fopen($logfile, "rb");
+
+    fpassthru($file);
+    exit();
+}
+
 if (!isset($_GET['ajax'])) {
     unset($_SESSION['logviewer'][$log]);
 } else {
@@ -42,23 +59,37 @@ if (!isset($_GET['ajax'])) {
 
     fseek($handle, 0, SEEK_END);
     $logLen = ftell($handle);
-    $curOffset = $_SESSION['logviewer'][$log]['offset'] ?? 0;
 
-    if ($curOffset > $logLen) $curOffset = 0;  //log rotated/truncated => continue at beginning of the new log
+    $output = "";
+
+    $curOffset = 0;
+    if (!isset($_SESSION['logviewer'][$log])) {  // first ajax load
+        // truncate to only last N Kb if more:
+        $maxInitialLogSize = 32 * 1024;
+        if ($logLen - $curOffset > $maxInitialLogSize) {
+            $output = "<i>&gt;&gt;&gt; FILE TOO LARGE, TRUNCATED &lt;&lt;&lt;</i><br /> ... ";
+            $curOffset = $logLen - $maxInitialLogSize;
+        }
+    } else {
+        $curOffset = $_SESSION['logviewer'][$log]['offset'];
+
+        //log rotated/truncated => continue at beginning of the new log:
+        if ($curOffset > $logLen) $curOffset = 0;
+    }
+
+    $_SESSION['logviewer'][$log]['offset'] = $logLen;  // save new offset
 
     $data = stream_get_contents($handle, null, $curOffset);
     $data = wordwrap($data, 200, "\n");
-    echo nl2br($data);
-
-    $_SESSION['logviewer'][$log]['offset'] = $logLen;  // save new offset
+    echo $output . nl2br(htmlentities($data));
 
     fclose($handle);
     exit();
 }
 ?>
-  <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-  <html lang="en">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en">
   <head>
     <meta name="language" content="English" />
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
@@ -72,140 +103,109 @@ if (!isset($_GET['ajax'])) {
     <script type="text/javascript" src="/js/jquery.min.js?version=<?php echo $versionCmd; ?>"></script>
     <script type="text/javascript" src="/js/jquery-timing.min.js?version=<?php echo $versionCmd; ?>"></script>
     <script type="text/javascript" src="/js/functions.js?version=<?php echo $versionCmd; ?>"></script>
+<?php if (!empty($log)) {?>
     <script type="text/javascript">
-      $(function() {
+    $(function() {
         var placeholderVisible = true;
 
         $.repeat(1000, function() {
-          $.get('/admin/live_log.php?log=<?php echo "$log";?>&ajax', function(data) {
-              if (data.length < 1) return;
+            $.get('/admin/live_log.php?log=<?php echo "$log";?>&ajax', function(data) {
+                if (data.length < 1) return;
 
-              var objDiv = document.getElementById("tail");
-              var isScrolledToBottom = objDiv.scrollHeight - objDiv.clientHeight <= objDiv.scrollTop + 1;
+                var objDiv = document.getElementById("tail");
+                var isScrolledToBottom = objDiv.scrollHeight - objDiv.clientHeight <= objDiv.scrollTop + 1;
 
-              if (placeholderVisible) {
-                  $('#tail').empty(); // Remove placeholder text
-                  placeholderVisible = false;
-              }
+                if (placeholderVisible) {
+                    $('#tail').empty(); // Remove placeholder text
+                    placeholderVisible = false;
+                }
 
-              $('#tail').append(data);
+                $('#tail').append(data);
 
-              if (isScrolledToBottom)
-                  objDiv.scrollTop = objDiv.scrollHeight;
-          });
+                if (isScrolledToBottom)
+                    objDiv.scrollTop = objDiv.scrollHeight;
+            });
         });
-      });
+    });
     </script>
+<?php }?>
   </head>
   <body>
-      <div class="container">
-          <div class="header">
-              <div class="SmallHeader shLeft">Hostname: <?php echo exec('cat /etc/hostname'); ?></div>
-                  <?php if ($_SESSION['CURRENT_PROFILE']) { ?><div class="SmallHeader shLeft noMob"> | <?php echo __( 'Current Profile' ).": ";?> <?php echo $_SESSION['CURRENT_PROFILE']; ?></div><?php } ?>
-              <div class="SmallHeader shRight">
-                <div id="CheckUpdate">
-                <?php
-                    include $_SERVER['DOCUMENT_ROOT'].'/includes/checkupdates.php';
-                ?>
-                </div><br />
-              </div>
-              <h1>WPSD <?php echo __(( 'Dashboard' )) . " - ".__( 'Log Viewer' );?></h1>
-              <p>
-                  <div class="navbar">
-              <script type= "text/javascript">
+    <div class="container">
+      <div class="header">
+        <div class="SmallHeader shLeft">Hostname: <?php echo exec('cat /etc/hostname'); ?></div>
+        <?php if ($_SESSION['CURRENT_PROFILE']) { ?><div class="SmallHeader shLeft noMob"> | <?php echo __( 'Current Profile' ).": ";?> <?php echo $_SESSION['CURRENT_PROFILE']; ?></div><?php } ?>
+        <div class="SmallHeader shRight">
+          <div id="CheckUpdate">
+            <?php include $_SERVER['DOCUMENT_ROOT'].'/includes/checkupdates.php'; ?>
+          </div>
+          <br />
+        </div>
+        <h1>WPSD <?php echo __(( 'Dashboard' )) . " - ".__( 'Log Viewer' );?></h1>
+        <p>
+          <div class="navbar">
+            <script type= "text/javascript">
               window.time_format = '<?php echo constant("TIME_FORMAT"); ?>';
               function reloadDateTime(){
                 $( '#timer' ).html( _getDatetime( window.time_format ) );
                 setTimeout(reloadDateTime,1000);
-                }
-                reloadDateTime();
-              </script>
-              <div class="headerClock">
-                <span id="timer"></span>
+              }
+              reloadDateTime();
+            </script>
+            <div class="headerClock">
+              <span id="timer"></span>
             </div>
-                      <a class="menuconfig" href="/admin/configure.php"><?php echo __( 'Configuration' );?></a>
-                      <a class="menubackup" href="/admin/config_backup.php"><?php echo __( 'Backup/Restore' );?></a>
-                      <a class="menupower" href="/admin/power.php"><?php echo __( 'Power' );?></a>
-                      <a class="menuadmin" href="/admin/"><?php echo __( 'Admin' );?></a>
-                      <?php if (file_exists("/etc/dstar-radio.mmdvmhost")) { ?>
-                      <a class="menulive" href="/live/">Live Caller</a>
-                      <?php } ?>
-                      <a class="menudashboard" href="/"><?php echo __( 'Dashboard' );?></a>
-                  </div>
-              </p>
+            <a class="menuconfig" href="/admin/configure.php"><?php echo __( 'Configuration' );?></a>
+            <a class="menubackup" href="/admin/config_backup.php"><?php echo __( 'Backup/Restore' );?></a>
+            <a class="menupower" href="/admin/power.php"><?php echo __( 'Power' );?></a>
+            <a class="menuadmin" href="/admin/"><?php echo __( 'Admin' );?></a>
+            <?php if (file_exists("/etc/dstar-radio.mmdvmhost")) { ?>
+            <a class="menulive" href="/live/">Live Caller</a>
+            <?php } ?>
+            <a class="menudashboard" href="/"><?php echo __( 'Dashboard' );?></a>
           </div>
-          <div class="contentwide">
-              <table width="100%">
-
-  <?php if (!isset($_GET['log'])) { ?>
-  <tr><th colspan="2"><?php echo __( 'Log Viewer' );?></th></tr>
-  <tr><td>
-  <form method="get">
-   <b>Select a log to view:</b>
-    <select name="log" value="log">
-        <option name="APRSGateway">APRSGateway</option>
-        <option name="DAPNETGateway">DAPNETGateway</option>
-        <option name="DGIdGateway">DGIdGateway</option>
-        <option name="DMR2NXDN">DMR2NXDN</option>
-        <option name="DMR2YSF">DMR2YSF</option>
-        <option name="DMRGateway">DMRGateway</option>
-        <option name="ircDDBGateway">ircDDBGateway</option>
-        <option name="MMDVMHost">MMDVMHost</option>
-        <option name="NXDNGateway">NXDNGateway</option>
-        <option name="P25Gateway">P25Gateway</option>
-        <option name="YSF2DMR">YSF2DMR</option>
-        <option name="YSF2NXDN">YSF2NXDN</option>
-        <option name="YSF2P25">YSF2P25</option>
-        <option name="YSFGateway">YSFGateway</option>
-    </select>
-    <input type="submit" name="" value="Select" />
-  </form>
-  </td>
-   <td>
-    <button class="button" onclick="location.href='/admin/download_all_logs.php'" style="margin:2px 5px;">Download All Logs</button>
-  </td>
-  </tr>
-  </table>
-  </div>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/includes/footer.php'; ?>
-  </div>
-  </div>
-  </body>
-  <?php } else { ?>
-  <tr><th colspan="2"><?php echo __( 'Log Viewer' ); echo " - $log";?></th></tr>
-  <tr><td>
-  <form method="get">
-  <b>Select a log to view:</b>
-    <select name="log" value="log">
-      <?php foreach ($logFiles as $logName => $logFilename) { ?>
-        <option name="<?=$logName?>" <?php if ($log == $logName) { echo "selected='selected'"; } ?>><?=$logName?></option>
-      <?php } ?>
-    </select>
-    <input type="submit" name="" value="Select" />
-  </form>
-  </td>
-  <td>
-   <?php if (file_exists($logfile)) { ?>
-   <button class="button" onclick="location.href='/admin/download_log.php?log=<?=$log?>'" style="margin:2px 5px;">Download This Log</button>
-   <?php } ?>
-   <button class="button" onclick="location.href='/admin/download_all_logs.php'" style="margin:2px 5px;">Download All Logs</button>
-  </td>
-  </tr>
-                    <?php
-                    if (!file_exists($logfile)) {
-                        print '<tr><td colspan="2"><div id="tail">';
-                        print "<p><b>File `$logfile` not found!</b></p>";
-                    } else {
-                    ?>
-                  <tr><td colspan="2" align="left"><div id="tail">Loading, please wait...<br />
-                  </div></td></tr>
-                    <?php } ?>
-              </table>
-          </div>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/includes/footer.php'; ?>
+        </p>
       </div>
+      <div class="contentwide">
+        <table width="100%">
+          <tr>
+            <th>
+            <?php
+                echo __( 'Log Viewer' );
+                if (!empty($log)) echo " - $log";
+            ?>
+            </th>
+          </tr>
+          <tr>
+            <td>
+              <form method="get">
+              <b>Select a log:</b>
+                <select name="log" value="log">
+                  <?php foreach ($logFiles as $logName => $logFilename) { ?>
+                    <option name="<?=$logName?>" <?php if ($log == $logName) { echo "selected='selected'"; } ?>><?=$logName?></option>
+                  <?php } ?>
+                </select>
+                <input type="submit" name="" value="Live View" />
+                <input type="submit" name="download" value="Download" />
+                &nbsp;&bull;&nbsp;
+                <button class="button" onclick="location.href='/admin/download_all_logs.php'; return false;" style="margin:2px 5px;">Download All Logs</button>
+              </form>
+            </td>
+          </tr>
+        </table>
+        <?php if (!empty($log)) { ?>
+          <div id="tail">
+              <?php
+                  if (!file_exists($logfile)) {
+                      echo "<p><b>File `$logfile` not found!</b></p>";
+                  } else {
+                      echo "<i>Loading, please wait...</i><br />";
+                  }
+              ?>
+          </div>
+        <?php } ?>
+      </div>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/includes/footer.php'; ?>
+    </div>
   </body>
-  </html>
-
-<?php
-    }
+</html>
