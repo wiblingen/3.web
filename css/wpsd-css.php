@@ -160,6 +160,7 @@ tt, code, kbd, pre {
     background: #000000;
     font-size: 18px;
     padding: 1em;
+    text-align: left;
     scrollbar-width: none;  /* Firefox */
     -ms-overflow-style: none;  /* IE and Edge */
 }
