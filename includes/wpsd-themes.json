@@ -680,11 +680,11 @@
             "ModeCellInactiveColor": "#eeeeee"
         },
         "ExtraSettings": {
+            "TableBorderColor": "#adadad",
             "LastHeardRows": "40",
-            "MainFontSize": "19",
-            "BodyFontSize": "17",
-            "HeaderFontSize": "28",
-            "TableBorderColor": "#adadad"
+            "MainFontSize": "18",
+            "HeaderFontSize": "34",
+            "BodyFontSize": "17"
         }
     },
     "DVMega Cast Theme": {
@@ -725,8 +725,8 @@
         "ExtraSettings": {
             "TableBorderColor": "#3c3f47",
             "LastHeardRows": "40",
-            "MainFontSize": "19",
-            "HeaderFontSize": "30",
+            "MainFontSize": "16",
+            "HeaderFontSize": "34",
             "BodyFontSize": "17"
         }
     },
@@ -768,8 +768,8 @@
         "ExtraSettings": {
             "TableBorderColor": "#3c3f47",
             "LastHeardRows": "40",
-            "MainFontSize": "19",
-            "HeaderFontSize": "30",
+            "MainFontSize": "18",
+            "HeaderFontSize": "34",
             "BodyFontSize": "17"
         }
     },
@@ -809,11 +809,11 @@
             "ModeCellInactiveColor": "#eeeeee"
         },
         "ExtraSettings": {
-            "LastHeardRows": "60",
-            "MainFontSize": "19",
-            "BodyFontSize": "17",
-            "HeaderFontSize": "28",
-            "TableBorderColor": "#adadad"
+            "TableBorderColor": "#adadad",
+            "LastHeardRows": "40",
+            "MainFontSize": "18",
+            "HeaderFontSize": "34",
+            "BodyFontSize": "17"
         }
     }
 }
