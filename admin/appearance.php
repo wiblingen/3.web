@@ -25,16 +25,13 @@ if (file_exists($themes_filepath)) {
         $themes = $decoded_themes;
     } else {
         error_log("WPSD Dashboard: Error decoding wpsd-themes.json or it's not a valid array.");
-        // Fallback to an empty array if JSON is invalid
         $themes = [];
     }
 } else {
     error_log("WPSD Dashboard: wpsd-themes.json not found at " . $themes_filepath);
-    // Fallback to an empty array if file doesn't exist
     $themes = [];
 }
 
-// Define the classic theme key as it's used for reset functionality
 $classic_theme_key = 'WPSD Classic';
 
 $filepath_ini = '/etc/wpsd-css.ini';
@@ -55,7 +52,7 @@ if (file_exists($filepath_ini)) {
 }
 
 if ($use_classic_default_for_ini_file) {
-    if (isset($themes[$classic_theme_key])) { // Use the friendly classic theme key
+    if (isset($themes[$classic_theme_key])) {
         $parsed_ini = $themes[$classic_theme_key];
 
         $content = "";
@@ -85,13 +82,12 @@ if ($use_classic_default_for_ini_file) {
 
 if (!is_array($parsed_ini)) {
     error_log("WPSD Dashboard: \$parsed_ini could not be initialized from file or classic theme. Defaulting to empty array.");
-    if(isset($themes[$classic_theme_key])) { // Use the friendly classic theme key
+    if(isset($themes[$classic_theme_key])) {
         $parsed_ini = $themes[$classic_theme_key];
     } else {
         $parsed_ini = [];
     }
 }
-
 
 function compare_color_settings($config_colors, $theme_colors) {
     if (!is_array($config_colors) || !is_array($theme_colors)) {
@@ -103,16 +99,29 @@ function compare_color_settings($config_colors, $theme_colors) {
     return empty(array_diff_assoc($config_colors, $theme_colors));
 }
 
+function compare_extra_settings($config_extra, $theme_extra) {
+    if (!is_array($config_extra) || !is_array($theme_extra)) {
+        return is_array($config_extra) === is_array($theme_extra) && empty($config_extra) && empty($theme_extra);
+    }
+    if (count($config_extra) !== count($theme_extra)) {
+        return false;
+    }
+    return empty(array_diff_assoc($config_extra, $theme_extra));
+}
+
 $ini_background_colors = isset($parsed_ini['Background']) ? $parsed_ini['Background'] : [];
 $ini_text_colors = isset($parsed_ini['Text']) ? $parsed_ini['Text'] : [];
+$ini_extra_settings = isset($parsed_ini['ExtraSettings']) ? $parsed_ini['ExtraSettings'] : [];
 $selected_theme_on_load = "custom";
 
 foreach ($themes as $theme_key => $theme_data) {
     $theme_background_colors = isset($theme_data['Background']) ? $theme_data['Background'] : [];
     $theme_text_colors = isset($theme_data['Text']) ? $theme_data['Text'] : [];
+    $theme_extra_settings = isset($theme_data['ExtraSettings']) ? $theme_data['ExtraSettings'] : [];
 
     if (compare_color_settings($ini_background_colors, $theme_background_colors) &&
-        compare_color_settings($ini_text_colors, $theme_text_colors)) {
+        compare_color_settings($ini_text_colors, $theme_text_colors) &&
+        compare_extra_settings($ini_extra_settings, $theme_extra_settings)) {
         $selected_theme_on_load = $theme_key;
         break;
     }
@@ -147,6 +156,12 @@ foreach ($themes as $theme_key => $theme_data) {
                 border: 2px solid #000;
                 font-weight: bold;
             }
+            /* Adjusted for dynamic positioning */
+            #colorpicker {
+                position: absolute !important;
+                z-index: 1000;
+                /* Removed fixed positioning and transform from here */
+            }
         </style>
         <script type="text/javascript">
             const WPSD_THEMES = <?php echo json_encode($themes); ?>;
@@ -167,9 +182,8 @@ foreach ($themes as $theme_key => $theme_data) {
             }
 
             function cssReset() {
-                // Use the friendly name for the classic theme for reset
                 if (confirm('WARNING: This will reset all appearance settings to the "WPSD Classic" theme and apply them. Your current unsaved customizations will be lost.\n\nAre you SURE you want to do this?\n\nPress OK to restore and apply the Classic theme.\nPress Cancel to go back.')) {
-                    $('#themeSelector').val('WPSD Classic').triggerHandler('change'); // Use the friendly name
+                    $('#themeSelector').val('WPSD Classic').triggerHandler('change');
                     setTimeout(function() {
                         document.forms['edit-css'].submit();
                     }, 100);
@@ -184,17 +198,17 @@ foreach ($themes as $theme_key => $theme_data) {
                 var selected;
 
                 function getContrastColor(hexcolor){
-                    if (!hexcolor || typeof hexcolor !== 'string' || hexcolor.toLowerCase() === 'none') return '#000000'; 
+                    if (!hexcolor || typeof hexcolor !== 'string' || hexcolor.toLowerCase() === 'none') return '#000000';
                     let hex = hexcolor.replace("#", "");
                     if (hex.length === 3) {
                         hex = hex.split('').map(char => char + char).join('');
                     }
-                    if (hex.length !== 6) return '#000000'; 
+                    if (hex.length !== 6) return '#000000';
 
                     const r = parseInt(hex.substr(0,2),16);
                     const g = parseInt(hex.substr(2,2),16);
                     const b = parseInt(hex.substr(4,2),16);
-                    if (isNaN(r) || isNaN(g) || isNaN(b)) return '#000000'; 
+                    if (isNaN(r) || isNaN(g) || isNaN(b)) return '#000000';
 
                     const yiq = ((r*299)+(g*587)+(b*114))/1000;
                     return (yiq >= 128) ? '#000000' : '#FFFFFF';
@@ -202,8 +216,8 @@ foreach ($themes as $theme_key => $theme_data) {
 
                 $('.colorwell')
                     .each(function () {
-                        $(this).css('background-color', $(this).val()); 
-                        $(this).css('color', getContrastColor($(this).val())); 
+                        $(this).css('background-color', $(this).val());
+                        $(this).css('color', getContrastColor($(this).val()));
                         $(this).css('opacity', 1);
                     })
                     .focus(function() {
@@ -211,13 +225,38 @@ foreach ($themes as $theme_key => $theme_data) {
                             $(selected).removeClass('colorwell-selected');
                         }
                         f.linkTo(this);
-                        p.show();
                         selected = this;
                         $(this).addClass('colorwell-selected');
-                    })
-                    .on('change keyup input', function() { 
-                        $(this).css('background-color', $(this).val()); 
-                        $(this).css('color', getContrastColor($(this).val())); 
+
+                        // Get the position of the focused input
+                        var inputOffset = $(this).offset();
+                        var inputHeight = $(this).outerHeight();
+                        var inputWidth = $(this).outerWidth();
+
+                        // Get the dimensions of the color picker
+                        var pickerWidth = p.outerWidth();
+                        var pickerHeight = p.outerHeight();
+
+                        // Calculate desired position for the color picker
+                        var top = inputOffset.top + inputHeight + 5; // 5px below the input
+                        var left = inputOffset.left;
+
+                        // Adjust position if it goes off-screen to the right
+                        if (left + pickerWidth > $(window).width()) {
+                            left = $(window).width() - pickerWidth - 10; // 10px from right edge
+                        }
+                        // Adjust position if it goes off-screen to the bottom
+                        if (top + pickerHeight > $(window).scrollTop() + $(window).height()) {
+                            top = inputOffset.top - pickerHeight - 5; // 5px above the input
+                            if (top < $(window).scrollTop()) { // If still above the top of the viewport
+                                top = $(window).scrollTop() + 10; // 10px from top edge
+                            }
+                        }
+
+                        p.css({
+                            top: top + 'px',
+                            left: left + 'px'
+                        }).show();
                     });
 
                 $(document).mousedown(function(event) {
@@ -231,7 +270,7 @@ foreach ($themes as $theme_key => $theme_data) {
                         }
                     }
                 });
-                
+
                 $('#themeSelector').val(INITIAL_SELECTED_THEME_KEY);
 
                 $('#themeSelector').change(function() {
@@ -246,9 +285,9 @@ foreach ($themes as $theme_key => $theme_data) {
                         sourceData = WPSD_THEMES[selectedThemeName];
                         isPredefinedTheme = true;
                     } else {
-                        return; 
+                        return;
                     }
-                   
+
                     for (const section in sourceData) {
                        if (sourceData.hasOwnProperty(section)) {
                            for (const key in sourceData[section]) {
@@ -267,7 +306,7 @@ foreach ($themes as $theme_key => $theme_data) {
                                            }
                                        }
                                        if (isPredefinedTheme) {
-                                           inputElement.triggerHandler('change'); 
+                                           inputElement.triggerHandler('change');
                                        }
                                    }
                                }
@@ -290,7 +329,7 @@ foreach ($themes as $theme_key => $theme_data) {
                 $filepath = '/tmp/bW1kd4jg6b3N0DQo.tmp';
 
                 if (empty($_POST['CallLookupProvider']) != TRUE) {
-                    exec('sudo sed -i "/CallLookupProvider = /c\\\CallLookupProvider = '.escapeshellcmd($_POST['CallProvider']).'" ' . $config_file . '');    
+                    exec('sudo sed -i "/CallLookupProvider = /c\\\CallLookupProvider = '.escapeshellcmd($_POST['CallProvider']).'" ' . $config_file . '');
                     unset($_POST);
                     echo '<script type="text/javascript">setTimeout(function() { window.location=window.location;},0);</script>';
                     die();
@@ -384,7 +423,7 @@ foreach ($themes as $theme_key => $theme_data) {
                             echo '<script type="text/javascript">window.location=window.location.href.split("?")[0];</script>';
                             die();
                         } else {
-                            echo "Error updating INI file."; 
+                            echo "Error updating INI file.";
                         }
                     }
                 }
@@ -393,7 +432,6 @@ foreach ($themes as $theme_key => $theme_data) {
                     $content = "";
                     foreach($data as $section=>$values) {
                         if (!is_array($values)) continue;
-                        // Replace spaces with underscores for INI section names if needed for consistency with form input names
                         $section_for_ini = str_replace(" ", "_", $section);
                         $content .= "[".$section_for_ini."]\n";
                         foreach($values as $key=>$value) {
@@ -434,7 +472,7 @@ foreach ($themes as $theme_key => $theme_data) {
 
                 <br />
 
-                <h2 class="ConfSec">Callsign Link Provider</h2>    
+                <h2 class="ConfSec">Callsign Link Provider</h2>
                 <table>
                     <tr>
                         <td>
@@ -467,16 +505,16 @@ foreach ($themes as $theme_key => $theme_data) {
                         </td>
                         <td align="left" style='word-wrap: break-word;white-space: normal;padding-left: 5px;'><i class="fa fa-question-circle"></i> When enabled an additional label will be displayed with the phonetic version of callsigns</td>
                     </tr>
-                </table>    
+                </table>
                 <br />
-    
+
                 <h2 class="ConfSec">Appearance and Extra Look/Feel Settings</h2>
                 <?php
-                    echo '<form action="" method="post" name="edit-css">'."\n"; 
+                    echo '<form action="" method="post" name="edit-css">'."\n";
                 ?>
                 <table>
                     <tr>
-                        <th class="larger" colspan="3">Themes</th> 
+                        <th class="larger" colspan="3">Themes</th>
                     </tr>
                     <tr>
                         <td align="right" style='padding-left:10em;width:150px;'>Select Theme:</td>
@@ -484,7 +522,6 @@ foreach ($themes as $theme_key => $theme_data) {
                             <select id="themeSelector">
                                 <option value="" disabled>-- Select a Theme --</option>
                                 <?php
-                                // Populate options directly from $themes array keys (which are friendly names)
                                 if ($selected_theme_on_load === 'custom') {
                                     echo '<option value="custom" selected>Custom Configuration</option>';
                                 }
@@ -499,7 +536,7 @@ foreach ($themes as $theme_key => $theme_data) {
                         <td align="left" style='word-wrap: break-word;white-space: normal;padding-left: 5px;'><i class="fa fa-info-circle"></i> Hint: You can apply the themes as-is, and/or customize them further below.</td>
                     </tr>
                     <tr>
-                        <td></td> 
+                        <td></td>
                         <td align="left" colspan="2" style="padding-top: 10px;">
                             <?php echo '<input type="submit" value="'.__( 'Apply Theme' ).'" />'."\n"; ?>
                         </td>
@@ -509,10 +546,9 @@ foreach ($themes as $theme_key => $theme_data) {
                 <h3 class="ConfSec">Customize Theme</h3>
 
                 <?php
-                echo '<div style="position: fixed; pointer-events: none; transform: translateX(230%);" >'."\n";
-                echo '    <div id="colorpicker" style="float: right; margin: 20px; pointer-events: auto;"></div>'."\n";
-                echo '</div>'."\n";
-                
+                // The colorpicker div is now placed directly here, but its position is controlled by JS
+                echo '    <div id="colorpicker"></div>'."\n";
+
                 foreach($parsed_ini as $section=>$values_in_section) {
                     echo "<table>\n";
                     echo "    <tr><th class='larger' colspan=\"3\">".htmlspecialchars($section)."</th></tr>\n";
@@ -520,7 +556,6 @@ foreach ($themes as $theme_key => $theme_data) {
                         foreach($values_in_section as $key=>$value) {
                             $key_display = htmlspecialchars($key);
                             $value_display = htmlspecialchars($value);
-                            // Ensure section name for input matches the INI format (underscores for spaces)
                             $section_name_for_input = htmlspecialchars(str_replace(" ", "_", $section));
                             $key_name_for_input = htmlspecialchars($key);
 
@@ -528,7 +563,7 @@ foreach ($themes as $theme_key => $theme_data) {
                                 echo "    <tr><td align=\"right\" style='padding-left:10em;width:150px;'>$key_display</td><td align=\"left\"><input type=\"text\" class=\"colorwell\" name=\"{$section_name_for_input}[{$key_name_for_input}]\" value=\"$value_display\" /></td><td align='left' style='word-wrap: break-word;white-space: normal;'>(the small section heading font color; default is \"#000000\" [black].)</td></tr>\n";
                             } elseif ($key == 'TextColor') {
                                 echo "    <tr><td align=\"right\" style='padding-left:10em;width:150px;'>$key_display</td><td align=\"left\"><input type=\"text\" class=\"colorwell\" name=\"{$section_name_for_input}[{$key_name_for_input}]\" value=\"$value_display\" /></td><td align='left' style='word-wrap: break-word;white-space: normal;'>(the Main Content font color, used across most of the Dashboard's informational/data text; default is \"#000000\" [black].)</td></tr>\n";
-                            } elseif (endsWith($key, 'Color')) { 
+                            } elseif (endsWith($key, 'Color')) {
                                 echo "    <tr><td align=\"right\" style='padding-left:10em;width:150px;'>$key_display</td><td align=\"left\" colspan='2'><input type=\"text\" class=\"colorwell\" name=\"{$section_name_for_input}[{$key_name_for_input}]\" value=\"$value_display\" /></td></tr>\n";
                             } elseif (startsWith($key, 'MainFontSize')) {
                                 echo "    <tr><td align=\"right\" style='padding-left:10em;width:150px;'>$key_display</td><td align=\"left\"><input type=\"text\" name=\"{$section_name_for_input}[{$key_name_for_input}]\" value=\"$value_display\" size='3' maxlength='2' /></td><td align='left' style='word-wrap: break-word;white-space: normal;'>(the Main Content font size, in pixels, used across most of the Dashboard's informational/data text; default is 18 pixels.)</td></tr>\n";
@@ -539,18 +574,18 @@ foreach ($themes as $theme_key => $theme_data) {
                             } elseif (endsWith($key, 'HeardRows')) {
                                 echo "    <tr><td align=\"right\" style='padding-left:15em;width:150px;'>$key_display</td><td align=\"left\"><input type=\"text\" name=\"{$section_name_for_input}[{$key_name_for_input}]\" value=\"$value_display\" size='3' maxlength='3' /></td><td align='left' style='word-wrap: break-word;white-space: normal;'>(The number of rows displayed on the Dashboard; default is 40 rows, and 100 rows is the maximum allowed.*)</td></tr>\n";
                             } else {
-                                echo "    <tr><td align=\"right\" style='padding-left:15em;width:150px;'>$key_display</td><td align=\"left\" colspan='2'><input type=\"text\" name=\"{$section_name_for_input}[{$key_name_for_input}]\" value=\"$value_display\" /></td></tr>\n";
+                                echo "    <tr><td align=\"right\" style='padding-left:15em;width:150px;'>$key_display</td><td align=\"left\" colspan='2'><input type=\"text\" class=\"colorwell\" name=\"{$section_name_for_input}[{$key_name_for_input}]\" value=\"$value_display\" /></td></tr>\n";
                             }
                         }
                     }
                     echo "    <tr>\n";
-                    echo "        <td></td>\n"; 
+                    echo "        <td></td>\n";
                     echo "        <td colspan=\"2\" align=\"left\" style=\"padding-top: 10px;\">\n";
                     echo "            <input type=\"submit\" value=\"".__( 'Apply Changes' )."\" />\n";
                     echo "        </td>\n";
                     echo "    </tr>\n";
                     echo "</table>\n";
-                    echo "<br />\n"; 
+                    echo "<br />\n";
                 }
                 echo "</form>\n";
                 echo "<p> * Because of the way MMDVMHost logs last heard data, it is not guaranteed that the number of rows specified will be displayed.</p>\n";
@@ -566,8 +601,7 @@ foreach ($themes as $theme_key => $theme_data) {
                 echo "<br />\n";
                 ?>
             </div>
-            <?php include $_SERVER['DOCUMENT_ROOT'].'/includes/footer.php'; ?> 
+            <?php include $_SERVER['DOCUMENT_ROOT'].'/includes/footer.php'; ?>
         </div>
     </body>
 </html>
-
