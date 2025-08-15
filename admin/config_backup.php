@@ -84,10 +84,10 @@ if ($_SERVER["PHP_SELF"] == "/admin/config_backup.php") {
 				exec("sudo cp /etc/dhcpcd.conf $backupDir > /dev/null");
 			    }
 			    exec("sudo cp /etc/wpa_supplicant/wpa_supplicant.conf $backupDir > /dev/null");
-			    exec("sudo cp /etc/NetworkManager/system.connections/*.nmconnection $backupDir > /dev/null");
+			    exec("sudo cp /etc/NetworkManager/system-connections/*.nmconnection $backupDir > /dev/null");
 			    exec("sudo cp /etc/wpsd-upnp-rules $backupDir > /dev/null");
 			    exec("sudo cp /etc/WPSD-Dashboard-Config.ini $backupDir > /dev/null");
-                	    exec("sudo cp /etc/hostapd/hostapd.conf $backupDir > /dev/null");
+                exec("sudo cp /etc/hostapd/hostapd.conf $backupDir > /dev/null");
 			    exec("sudo cp /etc/*css.ini $backupDir > /dev/null");
 			    exec("sudo cp /etc/wpsd-release $backupDir > /dev/null");
 			    exec("sudo cp /etc/aprsgateway $backupDir > /dev/null");
@@ -100,8 +100,8 @@ if ($_SERVER["PHP_SELF"] == "/admin/config_backup.php") {
 			    exec("sudo cp /etc/dmr2ysf $backupDir > /dev/null");
 			    exec("sudo cp /etc/nxdn2dmr $backupDir > /dev/null");
 			    exec("sudo cp /etc/ysf2dmr $backupDir > /dev/null");
-                	    exec("sudo cp /etc/dgidgateway $backupDir > /dev/null");
-                	    exec("sudo cp /etc/nxdngateway $backupDir > /dev/null");
+                exec("sudo cp /etc/dgidgateway $backupDir > /dev/null");
+                exec("sudo cp /etc/nxdngateway $backupDir > /dev/null");
 			    exec("sudo cp /etc/ysf2nxdn $backupDir > /dev/null");
 			    exec("sudo cp /etc/ysf2p25 $backupDir > /dev/null");
 			    exec("sudo cp /etc/dmrgateway $backupDir > /dev/null");
@@ -216,7 +216,7 @@ if ($_SERVER["PHP_SELF"] == "/admin/config_backup.php") {
 				exec("sudo mv -f /tmp/config_restore/RSSI.dat /usr/local/etc/ > /dev/null");
 				exec('sudo find /tmp/config_restore/ -maxdepth 1 -name "*Hosts.txt" -exec mv -fv {} /root \; > /dev/null');
 				exec("sudo mv -f /tmp/config_restore/wpa_supplicant.conf /etc/wpa_supplicant/ > /dev/null");
-				exec("sudo mv -f /tmp/config_restore/*.nmconnection /etc/NetworkManager/system.connections/ > /dev/null");
+				exec("sudo mv -f /tmp/config_restore/*.nmconnection /etc/NetworkManager/system-connections/ > /dev/null");
 				exec("sudo mv -f /tmp/config_restore/wpsd-upnp-rules /etc/ > /dev/null");
                 		exec("sudo mv -f /tmp/config_restore/hostapd.conf /etc/hostapd/ > /dev/null");
 				exec("sudo mv -f /tmp/config_restore/*_paused /etc/ > /dev/null");
