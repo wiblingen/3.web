@@ -34,10 +34,10 @@ function displayMainWPSDVersion() {
         if (!empty($version)) {
             echo "Ver.# {$version}\n";
         } else {
-            echo "Ver.# Not Found\n";
+            echo "Not Found\n";
         }
     } else {
-        echo "Ver.# Not Found\n";
+        echo "Not Found\n";
     }
 }
 
