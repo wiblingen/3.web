@@ -6,29 +6,29 @@ if (!isset($_SESSION) || !is_array($_SESSION)) {
 }
 
 function format_time($seconds) {
-    $secs = intval($seconds % 60);
-    $mins = intval($seconds / 60 % 60);
-    $hours = intval($seconds / 3600 % 24);
-    $days = intval($seconds / 86400);
-    $uptimeString = "";
+	$secs = intval($seconds % 60);
+	$mins = intval($seconds / 60 % 60);
+	$hours = intval($seconds / 3600 % 24);
+	$days = intval($seconds / 86400);
+	$uptimeString = "";
 
-    if ($days > 0) {
-        $uptimeString .= $days;
-        $uptimeString .= (($days == 1) ? "&nbsp;day" : "&nbsp;days");
-    }
-    if ($hours > 0) {
-        $uptimeString .= (($days > 0) ? ", " : "") . $hours;
-        $uptimeString .= (($hours == 1) ? "&nbsp;hr" : "&nbsp;hrs");
-    }
-    if ($mins > 0) {
-        $uptimeString .= (($days > 0 || $hours > 0) ? ", " : "") . $mins;
-        $uptimeString .= (($mins == 1) ? "&nbsp;min" : "&nbsp;mins");
-    }
-    if ($secs > 0) {
-        $uptimeString .= (($days > 0 || $hours > 0 || $mins > 0) ? ", " : "") . $secs;
-        $uptimeString .= (($secs == 1) ? "&nbsp;s" : "&nbsp;s");
-    }
-    return $uptimeString;
+	if ($days > 0) {
+		$uptimeString .= $days;
+		$uptimeString .= (($days == 1) ? "&nbsp;day" : "&nbsp;days");
+	}
+	if ($hours > 0) {
+		$uptimeString .= (($days > 0) ? ", " : "") . $hours;
+		$uptimeString .= (($hours == 1) ? "&nbsp;hr" : "&nbsp;hrs");
+	}
+	if ($mins > 0) {
+		$uptimeString .= (($days > 0 || $hours > 0) ? ", " : "") . $mins;
+		$uptimeString .= (($mins == 1) ? "&nbsp;min" : "&nbsp;mins");
+	}
+	if ($secs > 0) {
+		$uptimeString .= (($days > 0 || $hours > 0 || $mins > 0) ? ", " : "") . $secs;
+		$uptimeString .= (($secs == 1) ? "&nbsp;s" : "&nbsp;s");
+	}
+	return $uptimeString;
 }
 
 function startsWith($haystack, $needle) {
@@ -38,26 +38,14 @@ function startsWith($haystack, $needle) {
 function endsWith($haystack, $needle) {
     $length = strlen($needle);
     if ($length == 0) {
-    return true;
+	return true;
     }
     return (strcasecmp(substr($haystack, -$length), $needle) == 0);
 }
 
-function get_string_between($string, $start, $end) {
-    $string = " ".$string;
-    $ini = strpos($string,$start);
-    if ($ini == 0) {
-        return "";
-    }
-    $ini += strlen($start);
-    $len = strpos($string,$end,$ini) - $ini;
-    return substr($string,$ini,$len);
-}
-
-
 function getMHZ( $freq ) {
-    $freq = number_format($freq, 0, '.', '.') ;
-    return preg_replace( '/\.000$/', '', $freq ) . " MHz";
+	$freq = number_format($freq, 0, '.', '.') ;
+	return preg_replace( '/\.000$/', '', $freq ) . " MHz";
 }
 
 function isProcessRunning($processName, $full = false, $refresh = false) {
@@ -80,24 +68,24 @@ function isProcessRunning($processName, $full = false, $refresh = false) {
 }
 
 function createConfigLines() {
-    $out ="";
-    foreach($_GET as $key=>$val) {
-        if($key != "cmd") {
-            $out .= "define(\"$key\", \"$val\");"."\n";
-        }
-    }
-    return $out;
+	$out ="";
+	foreach($_GET as $key=>$val) {
+		if($key != "cmd") {
+			$out .= "define(\"$key\", \"$val\");"."\n";
+		}
+	}
+	return $out;
 }
 
 function getSize($filesize, $precision = 2) {
-    $units = array('', 'K', 'M', 'G', 'T', 'P', 'E', 'Z', 'Y');
-    foreach ($units as $idUnit => $unit) {
-        if ($filesize > 1024)
-            $filesize /= 1024;
-        else
-            break;
-    }
-    return round($filesize, $precision).' '.$units[$idUnit].'B';
+	$units = array('', 'K', 'M', 'G', 'T', 'P', 'E', 'Z', 'Y');
+	foreach ($units as $idUnit => $unit) {
+		if ($filesize > 1024)
+			$filesize /= 1024;
+		else
+			break;
+	}
+	return round($filesize, $precision).' '.$units[$idUnit].'B';
 }
 
 function encode($hex) {
@@ -179,16 +167,6 @@ function _e( $string ) {
   echo $string;
 }
 
-/**
- * ucwords with support for places with dashes
- * Example Rheinland-Pfalz in Germany
- */
-function ucwords_ext( $string ) {
-  return preg_replace_callback( '/\w+/', function ( $match ) {
-        return ucfirst( strtolower( $match[0] ) );
-    }, $string);
-}
-
 function get_os_name() {
     $osReleaseFile = '/etc/os-release';
     if (file_exists($osReleaseFile)) {
@@ -206,8 +184,8 @@ $osName = get_os_name();
 function get_os_ver() {
     $osVersionFile = '/etc/debian_version';
     if (file_exists($osVersionFile)) {
-        $os_ver = trim( exec( "cat $osVersionFile" ) );
-    return $os_ver;
+    	$os_ver = trim( exec( "cat $osVersionFile" ) );
+	return $os_ver;
     }
     return null; // Return null if the version is not found
 }
@@ -218,22 +196,3 @@ function isRaspberryPi5() {
     return strpos($output, 'Raspberry Pi 5') !== false;
 }
 $isPi5 = isRaspberryPi5();
-
-function isWPSDrepeater() {
-    if (file_exists('/etc/.wpsd-repeater')) {
-        return 1;
-    } else {
-        return 0;
-    }
-}
-
-// vendor logic...
-//DVMega Cast
-function isDVmegaCast() {
-    if (is_dir('/opt/cast/.git')) {
-        return 1;
-    } else {
-        return 0;
-    }
-}
-
