@@ -38,7 +38,7 @@
             "TableBorderColor": "#DEE2E6",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -81,7 +81,7 @@
             "TableBorderColor": "#303845",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -124,7 +124,437 @@
             "TableBorderColor": "#3c3f47",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
+            "BodyFontSize": "17"
+        }
+    },
+    "Cyberpunk Edge": {
+        "Background": {
+            "PageColor": "#0d0221",
+            "ContentColor": "#241734",
+            "BannersColor": "#241734",
+            "NavbarColor": "#F91880",
+            "NavbarHoverColor": "#FF5733",
+            "DropdownColor": "#241734",
+            "DropdownHoverColor": "#F91880",
+            "ServiceCellActiveColor": "#00F5D4",
+            "ServiceCellInactiveColor": "#8A2BE2",
+            "ModeCellDisabledColor": "#3d2c52",
+            "ModeCellActiveColor": "#00F5D4",
+            "ModeCellInactiveColor": "#8A2BE2",
+            "ModeCellPausedColor": "#FFC700",
+            "NavPanelColor": "#241734",
+            "TableRowBgEvenColor": "#2a1a3e",
+            "TableRowBgOddColor": "#241734"
+        },
+        "Text": {
+            "TextColor": "#F0F0F0",
+            "TextSectionColor": "#A0A8B4",
+            "TextLinkColor": "#00F5D4",
+            "TableHeaderColor": "#F0F0F0",
+            "BannersColor": "#F0F0F0",
+            "NavbarColor": "#FFFFFF",
+            "NavbarHoverColor": "#FFFFFF",
+            "DropdownColor": "#F0F0F0",
+            "DropdownHoverColor": "#FFFFFF",
+            "ServiceCellActiveColor": "#0d0221",
+            "ServiceCellInactiveColor": "#FFFFFF",
+            "ModeCellDisabledColor": "#A0A8B4",
+            "ModeCellActiveColor": "#0d0221",
+            "ModeCellInactiveColor": "#FFFFFF"
+        },
+        "ExtraSettings": {
+            "TableBorderColor": "#3d2c52",
+            "LastHeardRows": "40",
+            "MainFontSize": "18",
+            "HeaderFontSize": "28",
+            "BodyFontSize": "17"
+        }
+    },
+    "Earthy Serenity": {
+        "Background": {
+            "PageColor": "#F4F1DE",
+            "ContentColor": "#FFFFFF",
+            "BannersColor": "#E0D8B0",
+            "NavbarColor": "#81A16C",
+            "NavbarHoverColor": "#617c53",
+            "DropdownColor": "#FFFFFF",
+            "DropdownHoverColor": "#E0D8B0",
+            "ServiceCellActiveColor": "#81A16C",
+            "ServiceCellInactiveColor": "#C27D65",
+            "ModeCellDisabledColor": "#c7c1ab",
+            "ModeCellActiveColor": "#81A16C",
+            "ModeCellInactiveColor": "#C27D65",
+            "ModeCellPausedColor": "#F5B862",
+            "NavPanelColor": "#FFFFFF",
+            "TableRowBgEvenColor": "#F7F5E9",
+            "TableRowBgOddColor": "#FFFFFF"
+        },
+        "Text": {
+            "TextColor": "#3D405B",
+            "TextSectionColor": "#3D405B",
+            "TextLinkColor": "#617c53",
+            "TableHeaderColor": "#3D405B",
+            "BannersColor": "#3D405B",
+            "NavbarColor": "#FFFFFF",
+            "NavbarHoverColor": "#FFFFFF",
+            "DropdownColor": "#3D405B",
+            "DropdownHoverColor": "#3D405B",
+            "ServiceCellActiveColor": "#FFFFFF",
+            "ServiceCellInactiveColor": "#FFFFFF",
+            "ModeCellDisabledColor": "#3D405B",
+            "ModeCellActiveColor": "#FFFFFF",
+            "ModeCellInactiveColor": "#FFFFFF"
+        },
+        "ExtraSettings": {
+            "TableBorderColor": "#E0D8B0",
+            "LastHeardRows": "40",
+            "MainFontSize": "18",
+            "HeaderFontSize": "28",
+            "BodyFontSize": "17"
+        }
+    },
+    "Monokai Pro": {
+        "Background": {
+            "PageColor": "#2D2A2E",
+            "ContentColor": "#3E3A3F",
+            "BannersColor": "#3E3A3F",
+            "NavbarColor": "#4A464B",
+            "NavbarHoverColor": "#FF6188",
+            "DropdownColor": "#3E3A3F",
+            "DropdownHoverColor": "#FF6188",
+            "ServiceCellActiveColor": "#A9DC76",
+            "ServiceCellInactiveColor": "#787179",
+            "ModeCellDisabledColor": "#524F53",
+            "ModeCellActiveColor": "#A9DC76",
+            "ModeCellInactiveColor": "#787179",
+            "ModeCellPausedColor": "#FFD866",
+            "NavPanelColor": "#3E3A3F",
+            "TableRowBgEvenColor": "#4A464B",
+            "TableRowBgOddColor": "#3E3A3F"
+        },
+        "Text": {
+            "TextColor": "#FCFCFA",
+            "TextSectionColor": "#AB9DF2",
+            "TextLinkColor": "#78DCE8",
+            "TableHeaderColor": "#FCFCFA",
+            "BannersColor": "#FCFCFA",
+            "NavbarColor": "#FCFCFA",
+            "NavbarHoverColor": "#FFFFFF",
+            "DropdownColor": "#FCFCFA",
+            "DropdownHoverColor": "#FFFFFF",
+            "ServiceCellActiveColor": "#2D2A2E",
+            "ServiceCellInactiveColor": "#FCFCFA",
+            "ModeCellDisabledColor": "#AB9DF2",
+            "ModeCellActiveColor": "#2D2A2E",
+            "ModeCellInactiveColor": "#FCFCFA"
+        },
+        "ExtraSettings": {
+            "TableBorderColor": "#524F53",
+            "LastHeardRows": "40",
+            "MainFontSize": "18",
+            "HeaderFontSize": "28",
+            "BodyFontSize": "17"
+        }
+    },
+    "Nordic Noir": {
+        "Background": {
+            "PageColor": "#2E3440",
+            "ContentColor": "#3B4252",
+            "BannersColor": "#434C5E",
+            "NavbarColor": "#4C566A",
+            "NavbarHoverColor": "#5E81AC",
+            "DropdownColor": "#434C5E",
+            "DropdownHoverColor": "#5E81AC",
+            "ServiceCellActiveColor": "#A3BE8C",
+            "ServiceCellInactiveColor": "#BF616A",
+            "ModeCellDisabledColor": "#4C566A",
+            "ModeCellActiveColor": "#A3BE8C",
+            "ModeCellInactiveColor": "#BF616A",
+            "ModeCellPausedColor": "#EBCB8B",
+            "NavPanelColor": "#3B4252",
+            "TableRowBgEvenColor": "#434C5E",
+            "TableRowBgOddColor": "#3B4252"
+        },
+        "Text": {
+            "TextColor": "#ECEFF4",
+            "TextSectionColor": "#D8DEE9",
+            "TextLinkColor": "#88C0D0",
+            "TableHeaderColor": "#ECEFF4",
+            "BannersColor": "#ECEFF4",
+            "NavbarColor": "#ECEFF4",
+            "NavbarHoverColor": "#FFFFFF",
+            "DropdownColor": "#ECEFF4",
+            "DropdownHoverColor": "#FFFFFF",
+            "ServiceCellActiveColor": "#2E3440",
+            "ServiceCellInactiveColor": "#2E3440",
+            "ModeCellDisabledColor": "#D8DEE9",
+            "ModeCellActiveColor": "#2E3440",
+            "ModeCellInactiveColor": "#2E3440"
+        },
+        "ExtraSettings": {
+            "TableBorderColor": "#4C566A",
+            "LastHeardRows": "40",
+            "MainFontSize": "18",
+            "HeaderFontSize": "28",
+            "BodyFontSize": "17"
+        }
+    },
+    "Solarized Light": {
+        "Background": {
+            "PageColor": "#FDF6E3",
+            "ContentColor": "#EEE8D5",
+            "BannersColor": "#DFD8C2",
+            "NavbarColor": "#073642",
+            "NavbarHoverColor": "#002B36",
+            "DropdownColor": "#586E75",
+            "DropdownHoverColor": "#073642",
+            "ServiceCellActiveColor": "#859900",
+            "ServiceCellInactiveColor": "#DC322F",
+            "ModeCellDisabledColor": "#93A1A1",
+            "ModeCellActiveColor": "#859900",
+            "ModeCellInactiveColor": "#DC322F",
+            "ModeCellPausedColor": "#B58900",
+            "NavPanelColor": "#EEE8D5",
+            "TableRowBgEvenColor": "#FDF6E3",
+            "TableRowBgOddColor": "#EEE8D5"
+        },
+        "Text": {
+            "TextColor": "#657B83",
+            "TextSectionColor": "#586E75",
+            "TextLinkColor": "#268BD2",
+            "TableHeaderColor": "#073642",
+            "BannersColor": "#073642",
+            "NavbarColor": "#FDF6E3",
+            "NavbarHoverColor": "#FFFFFF",
+            "DropdownColor": "#FDF6E3",
+            "DropdownHoverColor": "#FFFFFF",
+            "ServiceCellActiveColor": "#FFFFFF",
+            "ServiceCellInactiveColor": "#FFFFFF",
+            "ModeCellDisabledColor": "#586E75",
+            "ModeCellActiveColor": "#FFFFFF",
+            "ModeCellInactiveColor": "#FFFFFF"
+        },
+        "ExtraSettings": {
+            "TableBorderColor": "#93A1A1",
+            "LastHeardRows": "40",
+            "MainFontSize": "18",
+            "HeaderFontSize": "28",
+            "BodyFontSize": "17"
+        }
+    },
+    "Crimson Night": {
+        "Background": {
+            "PageColor": "#1A1A1A",
+            "ContentColor": "#2A2A2A",
+            "BannersColor": "#3C0000",
+            "NavbarColor": "#8B0000",
+            "NavbarHoverColor": "#DC143C",
+            "DropdownColor": "#4B0000",
+            "DropdownHoverColor": "#DC143C",
+            "ServiceCellActiveColor": "#00A65A",
+            "ServiceCellInactiveColor": "#6A6A6A",
+            "ModeCellDisabledColor": "#4A4A4A",
+            "ModeCellActiveColor": "#00A65A",
+            "ModeCellInactiveColor": "#6A6A6A",
+            "ModeCellPausedColor": "#F39C12",
+            "NavPanelColor": "#2A2A2A",
+            "TableRowBgEvenColor": "#3A3A3A",
+            "TableRowBgOddColor": "#2A2A2A"
+        },
+        "Text": {
+            "TextColor": "#E0E0E0",
+            "TextSectionColor": "#C0C0C0",
+            "TextLinkColor": "#FF4747",
+            "TableHeaderColor": "#FFFFFF",
+            "BannersColor": "#FFFFFF",
+            "NavbarColor": "#FFFFFF",
+            "NavbarHoverColor": "#FFFFFF",
+            "DropdownColor": "#FFFFFF",
+            "DropdownHoverColor": "#FFFFFF",
+            "ServiceCellActiveColor": "#FFFFFF",
+            "ServiceCellInactiveColor": "#FFFFFF",
+            "ModeCellDisabledColor": "#A0A0A0",
+            "ModeCellActiveColor": "#FFFFFF",
+            "ModeCellInactiveColor": "#FFFFFF"
+        },
+        "ExtraSettings": {
+            "TableBorderColor": "#5A5A5A",
+            "LastHeardRows": "40",
+            "MainFontSize": "18",
+            "HeaderFontSize": "28",
+            "BodyFontSize": "17"
+        }
+    },
+    "Minty Fresh": {
+        "Background": {
+            "PageColor": "#F0FFF4",
+            "ContentColor": "#FFFFFF",
+            "BannersColor": "#D4F4E0",
+            "NavbarColor": "#38A89D",
+            "NavbarHoverColor": "#2C857A",
+            "DropdownColor": "#48B8AC",
+            "DropdownHoverColor": "#2C857A",
+            "ServiceCellActiveColor": "#58D68D",
+            "ServiceCellInactiveColor": "#F1948A",
+            "ModeCellDisabledColor": "#D5DBDB",
+            "ModeCellActiveColor": "#58D68D",
+            "ModeCellInactiveColor": "#F1948A",
+            "ModeCellPausedColor": "#FAD7A0",
+            "NavPanelColor": "#FFFFFF",
+            "TableRowBgEvenColor": "#E8F8F5",
+            "TableRowBgOddColor": "#FFFFFF"
+        },
+        "Text": {
+            "TextColor": "#212F3D",
+            "TextSectionColor": "#2C3E50",
+            "TextLinkColor": "#1E8449",
+            "TableHeaderColor": "#1B4F72",
+            "BannersColor": "#145A32",
+            "NavbarColor": "#FFFFFF",
+            "NavbarHoverColor": "#FFFFFF",
+            "DropdownColor": "#FFFFFF",
+            "DropdownHoverColor": "#FFFFFF",
+            "ServiceCellActiveColor": "#17202A",
+            "ServiceCellInactiveColor": "#17202A",
+            "ModeCellDisabledColor": "#566573",
+            "ModeCellActiveColor": "#17202A",
+            "ModeCellInactiveColor": "#17202A"
+        },
+        "ExtraSettings": {
+            "TableBorderColor": "#A9DFBF",
+            "LastHeardRows": "40",
+            "MainFontSize": "18",
+            "HeaderFontSize": "28",
+            "BodyFontSize": "17"
+        }
+    },
+    "Golden Hour": {
+        "Background": {
+            "PageColor": "#FFF8E1",
+            "ContentColor": "#FFFFFF",
+            "BannersColor": "#FFECB3",
+            "NavbarColor": "#FFA000",
+            "NavbarHoverColor": "#FF8F00",
+            "DropdownColor": "#FFB300",
+            "DropdownHoverColor": "#FF8F00",
+            "ServiceCellActiveColor": "#4CAF50",
+            "ServiceCellInactiveColor": "#EF5350",
+            "ModeCellDisabledColor": "#D7CCC8",
+            "ModeCellActiveColor": "#4CAF50",
+            "ModeCellInactiveColor": "#EF5350",
+            "ModeCellPausedColor": "#FFC107",
+            "NavPanelColor": "#FFFFFF",
+            "TableRowBgEvenColor": "#FFF3E0",
+            "TableRowBgOddColor": "#FFF8E1"
+        },
+        "Text": {
+            "TextColor": "#4E342E",
+            "TextSectionColor": "#6D4C41",
+            "TextLinkColor": "#D84315",
+            "TableHeaderColor": "#3E2723",
+            "BannersColor": "#3E2723",
+            "NavbarColor": "#FFFFFF",
+            "NavbarHoverColor": "#FFFFFF",
+            "DropdownColor": "#FFFFFF",
+            "DropdownHoverColor": "#FFFFFF",
+            "ServiceCellActiveColor": "#FFFFFF",
+            "ServiceCellInactiveColor": "#FFFFFF",
+            "ModeCellDisabledColor": "#6D4C41",
+            "ModeCellActiveColor": "#FFFFFF",
+            "ModeCellInactiveColor": "#FFFFFF"
+        },
+        "ExtraSettings": {
+            "TableBorderColor": "#FFE0B2",
+            "LastHeardRows": "40",
+            "MainFontSize": "18",
+            "HeaderFontSize": "28",
+            "BodyFontSize": "17"
+        }
+    },
+    "Oceanic Deep": {
+        "Background": {
+            "PageColor": "#0B192F",
+            "ContentColor": "#172A46",
+            "BannersColor": "#0E2038",
+            "NavbarColor": "#304C6B",
+            "NavbarHoverColor": "#64FFDA",
+            "DropdownColor": "#172A46",
+            "DropdownHoverColor": "#64FFDA",
+            "ServiceCellActiveColor": "#64FFDA",
+            "ServiceCellInactiveColor": "#FF6B6B",
+            "ModeCellDisabledColor": "#304C6B",
+            "ModeCellActiveColor": "#64FFDA",
+            "ModeCellInactiveColor": "#FF6B6B",
+            "ModeCellPausedColor": "#FFD700",
+            "NavPanelColor": "#172A46",
+            "TableRowBgEvenColor": "#0E2038",
+            "TableRowBgOddColor": "#172A46"
+        },
+        "Text": {
+            "TextColor": "#CCD6F6",
+            "TextSectionColor": "#8892B0",
+            "TextLinkColor": "#64FFDA",
+            "TableHeaderColor": "#FFFFFF",
+            "BannersColor": "#FFFFFF",
+            "NavbarColor": "#CCD6F6",
+            "NavbarHoverColor": "#0B192F",
+            "DropdownColor": "#CCD6F6",
+            "DropdownHoverColor": "#0B192F",
+            "ServiceCellActiveColor": "#0B192F",
+            "ServiceCellInactiveColor": "#0B192F",
+            "ModeCellDisabledColor": "#8892B0",
+            "ModeCellActiveColor": "#0B192F",
+            "ModeCellInactiveColor": "#0B192F"
+        },
+        "ExtraSettings": {
+            "TableBorderColor": "#142f4f",
+            "LastHeardRows": "40",
+            "MainFontSize": "18",
+            "HeaderFontSize": "28",
+            "BodyFontSize": "17"
+        }
+    },
+    "Graphite & Neon": {
+        "Background": {
+            "PageColor": "#101010",
+            "ContentColor": "#181818",
+            "BannersColor": "#202020",
+            "NavbarColor": "#00E5FF",
+            "NavbarHoverColor": "#00B8D4",
+            "DropdownColor": "#181818",
+            "DropdownHoverColor": "#00E5FF",
+            "ServiceCellActiveColor": "#76FF03",
+            "ServiceCellInactiveColor": "#FF1744",
+            "ModeCellDisabledColor": "#404040",
+            "ModeCellActiveColor": "#76FF03",
+            "ModeCellInactiveColor": "#FF1744",
+            "ModeCellPausedColor": "#FFEA00",
+            "NavPanelColor": "#181818",
+            "TableRowBgEvenColor": "#282828",
+            "TableRowBgOddColor": "#181818"
+        },
+        "Text": {
+            "TextColor": "#F5F5F5",
+            "TextSectionColor": "#BDBDBD",
+            "TextLinkColor": "#00E5FF",
+            "TableHeaderColor": "#FFFFFF",
+            "BannersColor": "#FFFFFF",
+            "NavbarColor": "#101010",
+            "NavbarHoverColor": "#101010",
+            "DropdownColor": "#F5F5F5",
+            "DropdownHoverColor": "#101010",
+            "ServiceCellActiveColor": "#101010",
+            "ServiceCellInactiveColor": "#101010",
+            "ModeCellDisabledColor": "#BDBDBD",
+            "ModeCellActiveColor": "#101010",
+            "ModeCellInactiveColor": "#101010"
+        },
+        "ExtraSettings": {
+            "TableBorderColor": "#404040",
+            "LastHeardRows": "40",
+            "MainFontSize": "18",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -133,7 +563,7 @@
             "PageColor": "#EAEAEA",
             "ContentColor": "#FFFFFF",
             "BannersColor": "#B0C4DE",
-            "NavbarColor": "#003366",
+            "NavbarColor": "#5a8dc1",
             "NavbarHoverColor": "#0055A4",
             "DropdownColor": "#004488",
             "DropdownHoverColor": "#0066CC",
@@ -164,10 +594,10 @@
             "ModeCellInactiveColor": "#000000"
         },
         "ExtraSettings": {
-            "TableBorderColor": "#AAAAAA",
+            "TableBorderColor": "#dcdcdc",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -210,7 +640,7 @@
             "TableBorderColor": "#666666",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -253,7 +683,7 @@
             "TableBorderColor": "#B2DFDB",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -296,7 +726,7 @@
             "TableBorderColor": "#D7CCC8",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -339,7 +769,7 @@
             "TableBorderColor": "#C8E6C9",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -382,7 +812,7 @@
             "TableBorderColor": "#CFD8DC",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -425,7 +855,7 @@
             "TableBorderColor": "#D2B48C",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -468,7 +898,7 @@
             "TableBorderColor": "#90E0EF",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -511,7 +941,7 @@
             "TableBorderColor": "#FFCCBC",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -554,7 +984,7 @@
             "TableBorderColor": "#B7E4C7",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -597,7 +1027,7 @@
             "TableBorderColor": "#D8BFD8",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -640,7 +1070,7 @@
             "TableBorderColor": "#BDC3C7",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -683,7 +1113,7 @@
             "TableBorderColor": "#adadad",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -726,13 +1156,13 @@
             "TableBorderColor": "#3c3f47",
             "LastHeardRows": "40",
             "MainFontSize": "16",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
     "DVMega EuroNode Theme": {
         "Background": {
-            "PageColor": "#ff8339",
+            "PageColor": "#212529",
             "ContentColor": "#212529",
             "BannersColor": "#a14208",
             "NavbarColor": "#2e363f",
@@ -769,7 +1199,7 @@
             "TableBorderColor": "#3c3f47",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     },
@@ -812,7 +1242,7 @@
             "TableBorderColor": "#adadad",
             "LastHeardRows": "40",
             "MainFontSize": "18",
-            "HeaderFontSize": "34",
+            "HeaderFontSize": "28",
             "BodyFontSize": "17"
         }
     }
