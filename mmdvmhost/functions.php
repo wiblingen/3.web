@@ -110,27 +110,6 @@ function getDMRNetStatusAliases() {
 }
 
 
-/**
- * ucwords with support for places with dashes
- * Example Rheinland-Pfalz in Germany
- */
-function ucwords_ext( $string ) {
-  return preg_replace_callback( '/\w+/', function ( $match ) {
-        return ucfirst( strtolower( $match[0] ) );
-    }, $string);
-}
-
-function get_string_between($string, $start, $end) {
-    $string = " ".$string;
-    $ini = strpos($string,$start);
-    if ($ini == 0) {
-        return "";
-    }
-    $ini += strlen($start);   
-    $len = strpos($string,$end,$ini) - $ini;
-    return substr($string,$ini,$len);
-}
-
 function getMMDVMConfigContent() {
     $confs = array();
     if ($handle = @fopen('/etc/mmdvmhost', 'r')) {
@@ -493,24 +472,6 @@ function getDMRnetStatus($dmrNet) {
         return "disabled";
     } else {
         return "enabled";
-    }
-}
-
-function isWPSDrepeater() {
-    if (file_exists('/etc/.wpsd-repeater')) {
-        return 1;
-    } else {
-        return 0;
-    }
-}
-
-// vendor logic...
-//DVMega Cast
-function isDVmegaCast() {
-    if (is_dir('/opt/cast/.git')) {
-        return 1;
-    } else {
-        return 0;
     }
 }
 
