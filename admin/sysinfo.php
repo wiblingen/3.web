@@ -26,21 +26,6 @@ $SBIN_DIR = "/usr/local/sbin";
 $BIN_DIR = "/usr/local/bin";
 $CAST_DIR = "/opt/cast";
 
-function displayMainWPSDVersion() {
-    $calc_file = "/etc/.WPSD_local_version_calc";
-    if (file_exists($calc_file)) {
-        $key = (isDVmegaCast() == 1) ? "WPSD_CAST" : "WPSD";
-        $version = trim(shell_exec("grep '^{$key}=' {$calc_file} | cut -d'=' -f2"));
-        if (!empty($version)) {
-            echo "Ver.# {$version}\n";
-        } else {
-            echo "Not Found\n";
-        }
-    } else {
-        echo "Not Found\n";
-    }
-}
-
 function displayRepoStatus($dir) {
     $repo = trim(shell_exec("git --work-tree={$dir} --git-dir={$dir}/.git config --get remote.origin.url"));
     $ver_cmd = trim(shell_exec("git --work-tree={$dir} --git-dir={$dir}/.git rev-parse HEAD"));
@@ -234,10 +219,6 @@ function timesyncdProc() {
                     <th class='larger' align='left'>WPSD System Component</th>
                     <th class='larger' align='left'>Version</th>
                   </tr>
-                  <tr>
-                    <td align='left' class='sans'>WPSD Main Version</td>
-                    <td align='left' style='font-weight:bold;'><?php displayMainWPSDVersion(); ?></td>
-                  </tr>
 		  <tr>
 		    <td align='left' class='sans'>WPSD Dashboard Web Software</td>
 		    <td align='left'><?php displayRepoStatus('/var/www/dashboard'); ?></td>
@@ -407,4 +388,3 @@ function timesyncdProc() {
 	</div>
     </body>
 </html>
-
