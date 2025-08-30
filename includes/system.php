@@ -46,7 +46,7 @@ if (!isset($_SESSION) || !is_array($_SESSION)) {
   <?php } ?>
 
   <div class="grid-item <?php getServiceStatusClass(UPnPenabled()); ?>">UPnP</div>  
-  <div class="grid-item <?php getServiceStatusClass(isProcessRunning('gpsd'));  ?>">GPSd</div>  
+  <div class="grid-item <?php getServiceStatusClass(isSystemdServiceRunning('systemd-timesyncd.service'));  ?>">Time Sync Service</div>  
   <?php if (isDVmegaCast() == 0) { ?>
   <div class="grid-item <?php getServiceStatusClass(isProcessRunning('NextionDriver'));  ?>">NextionDriver</div>  
   <?php } else { ?>
