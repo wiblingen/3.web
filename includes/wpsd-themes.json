@@ -558,7 +558,7 @@
             "BodyFontSize": "17"
         }
     },
-    "Blue & Yellow Focus (Color Blind Friendly)": {
+    "Light Blue & Sky": {
         "Background": {
             "PageColor": "#EAEAEA",
             "ContentColor": "#FFFFFF",
@@ -567,10 +567,10 @@
             "NavbarHoverColor": "#0055A4",
             "DropdownColor": "#004488",
             "DropdownHoverColor": "#0066CC",
-            "ServiceCellActiveColor": "#FFA500",
+            "ServiceCellActiveColor": "#4aa74e",
             "ServiceCellInactiveColor": "#778899",
             "ModeCellDisabledColor": "#C0C0C0",
-            "ModeCellActiveColor": "#FFA500",
+            "ModeCellActiveColor": "#4aa74e",
             "ModeCellInactiveColor": "#778899",
             "ModeCellPausedColor": "#FFD700",
             "NavPanelColor": "#F0F0F0",
@@ -587,10 +587,10 @@
             "NavbarHoverColor": "#FFFFFF",
             "DropdownColor": "#FFFFFF",
             "DropdownHoverColor": "#FFFFFF",
-            "ServiceCellActiveColor": "#000000",
+            "ServiceCellActiveColor": "#FFFFFF",
             "ServiceCellInactiveColor": "#000000",
             "ModeCellDisabledColor": "#555555",
-            "ModeCellActiveColor": "#000000",
+            "ModeCellActiveColor": "#FFFFFF",
             "ModeCellInactiveColor": "#000000"
         },
         "ExtraSettings": {
