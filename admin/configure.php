@@ -4557,6 +4557,7 @@ if (!empty($is_paused)) {
 
     <h2 class="ConfSec">Node Location &amp; Info Settings</h2>
     <input type="hidden" name="APRSGatewayEnable" value="OFF" />
+    <input type="hidden" name="GPSD" value="OFF" />
     <table>
     <tr>
     </tr>
@@ -4682,7 +4683,7 @@ document.querySelector('form').addEventListener('submit', function(e) {
     </tr>
 <?php if (file_exists('/etc/aprsgateway')) {
     echo "<tr id='APRSgw'>\n";
-    echo "<td align=\"left\"><a class=\"tooltip2\" href=\"#\">APRS Gateway:<span><b>APRS Gateway</b>Enabling this feature will make your location public on the APRS Network.</span></a></td>\n";
+    echo "<td align=\"left\"><a class=\"tooltip2\" href=\"#\">APRS Gateway:<span><b>APRS Gateway</b>Enabling this feature will make your entered location/coordinates (above) public on the APRS Network.</span></a></td>\n";
     if ( $configaprsgateway['Enabled']['Enabled'] == 1 ) {
         echo "<td align=\"left\"><div class=\"switch\"><input id=\"toggle-aprsgateway\" class=\"toggle toggle-round-flat\" type=\"checkbox\" name=\"APRSGatewayEnable\" value=\"ON\" checked=\"checked\" aria-hidden=\"true\" tabindex=\"-1\" ".$toggleAPRSGatewayCheckboxCr." onchange='toggleAPRSGatewayCheckbox()' /><label id=\"aria-toggle-aprsgateway\" role=\"checkbox\" tabindex=\"0\" aria-label=\"Enable APRS Position Reporting\" aria-checked=\"true\" onKeyPress=\"toggleAPRSGatewayCheckbox()\" onclick=\"toggleAPRSGatewayCheckbox()\" for=\"toggle-aprsgateway\"><font style=\"font-size:0px\">Enable APRS Position Reporting</font></label></div></td>\n";
     } else {
@@ -4760,28 +4761,6 @@ document.querySelector('form').addEventListener('submit', function(e) {
     </div>
     </td>
     </tr>
-    <tr>
-    <?php if (isDVmegaCast() == 0) { // Begin DVMega Cast logic... ?>
-    <td colspan="4" style='word-wrap: break-word;white-space: normal;padding-left: 5px;' align="left"><i class="fa fa-info-circle"></i> APRSGateway will use the location information (Lat./Lon.) you have entered above. However, If you have a GPS device connected and have enabled GPSd (below), it will use the GPS device location informaion.</td>
-    <?php } else { ?>
-    <td colspan="4" style='word-wrap: break-word;white-space: normal;padding-left: 5px;' align="left"><i class="fa fa-info-circle"></i> APRSGateway will use the location information (Lat./Lon.) you have entered above.</td>
-    <?php } // end DVMega Cast logic ?>
-    </tr>
-    <?php if (isDVmegaCast() == 0) { // Begin DVMega Cast logic... ?>
-    <tr>
-    <td align="left"><a class="tooltip2" href="#">GPSd:<span><b>GPS daemon support</b>Read NMEA data from a serially connected GPS unit and then to make that data available for other programs.</span></a></td>
-    <input type="hidden" name="GPSD" value="OFF" />
-    <?php
-    if ( $configdmrgateway['GPSD']['Enable'] == 1 ) {
-        echo "<td align=\"left\"><div class=\"switch\"><input id=\"toggle-GPSD\" class=\"toggle toggle-round-flat\" type=\"checkbox\" name=\"GPSD\" value=\"ON\" checked=\"checked\" aria-hidden=\"true\" tabindex=\"-1\" ".$toggleGpsdCheckboxCr." /><label id=\"aria-toggle-GPSD\" role=\"checkbox\" tabindex=\"0\" aria-label=\"Enable GPS Position Reporting\" aria-checked=\"true\" onKeyPress=\"toggleGpsdCheckbox()\" onclick=\"toggleGpsdCheckbox()\" for=\"toggle-GPSD\"><font style=\"font-size:0px\">Enable GPSD Position Reporting</font></label></div></td>\n";
-    } else {
-        echo "<td align=\"left\"><div class=\"switch\"><input id=\"toggle-GPSD\" class=\"toggle toggle-round-flat\" type=\"checkbox\" name=\"GPSD\" value=\"ON\" aria-hidden=\"true\" tabindex=\"-1\" ".$toggleGpsdCheckboxCr." /><label id=\"aria-toggle-GPSD\" role=\"checkbox\" tabindex=\"0\" aria-label=\"Enable APRS Position Reporting\" aria-checked=\"false\" onKeyPress=\"toggleGpsdCheckbox()\" onclick=\"toggleGpsdCheckbox()\" for=\"toggle-GPSD\"><font style=\"font-size:0px\">Enable GPS Position Reporting</font></label></div></td>\n";
-    }
-    ?>
-    </td>
-    <td colspan="3" style='word-wrap: break-word;white-space: normal;padding-left: 5px;' align="left"><i class="fa fa-question-circle"></i> Enabling this option, allows an externally-connected GPS device to send your location information to APRS, vs. the location information (Lat./Lon.) you have entered above. This functionality requires that you also enable APRS Gateway (above).</td>
-    </tr>
-    <?php } // end DVMega Cast logic ?>
     </table>
 
     <br /><br />
@@ -6503,26 +6482,6 @@ $p25Hosts = fopen("/usr/local/etc/P25Hosts.txt", "r");
     <br /><br />
 
 <?php } ?>
-
-                        <!-- GPSd -->
-                        <?php if ( $configdmrgateway['GPSD']['Enable'] == 1 ) { ?>
-                            <h2 class="ConfSec"><?php echo __( 'GPSd Configuration' );?></h2>
-                            <table>
-                                <tr>
-                                </tr>
-                                <tr>
-                                    <td align="left"><a class="tooltip2" href="#"><?php echo __( 'GPSd Port' );?>:<span><b>GPSd Server Port</b>Define the GPSd server port here</span></a></td>
-                                    <td align="left"><input type="text" name="gpsdPort" size="13" maxlength="8" value="<?php echo $configdmrgateway['GPSD']['Port'];?>" /></td>
-                                </tr>
-                                <tr>
-                                    <td align="left"><a class="tooltip2" href="#"><?php echo __( 'GPSd Address' );?>:<span><b>GPSd Server Address</b>Set the GPSd server address here</span></a></td>
-                                    <td align="left"><input type="text" name="gpsdAddress" size="13" maxlength="128" value="<?php echo $configdmrgateway['GPSD']['Address'];?>" /></td>
-                                </tr>
-                            </table>
-
-                            <br /><br />
-
-                        <?php } ?>
 
 <?php if ( $configmmdvm['POCSAG']['Enable'] == 1 ) { ?>
         <h2 class="ConfSec"><?php echo __( 'POCSAG Configuration' );?></h2>
