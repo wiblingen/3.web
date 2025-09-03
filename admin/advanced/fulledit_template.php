@@ -90,12 +90,12 @@ require_once $_SERVER['DOCUMENT_ROOT'].'/config/version.php';
                     }
                 }
 
-                if (isset($_POST['data'])) {
-                    // File Wrangling
-                    exec('sudo cp '.$configfile.' '.$tempfile);
-                    exec('sudo chown www-data:www-data '.$tempfile);
-                    exec('sudo chmod 664 '.$tempfile);
+                // File Wrangling
+                exec('sudo cp '.$configfile.' '.$tempfile);
+                exec('sudo chown www-data:www-data '.$tempfile);
+                exec('sudo chmod 664 '.$tempfile);
 
+                if (isset($_POST['data'])) {
                     // Open the file and write the data
                     $filepath = $tempfile;
                     $fh = fopen($filepath, 'w');
@@ -118,22 +118,9 @@ require_once $_SERVER['DOCUMENT_ROOT'].'/config/version.php';
                             exec('sudo systemctl restart '.$servicename); // Reload the daemon
                         }
                     }
-
-                    // Re-open the file and read it
-                    $fh = fopen($filepath, 'r');
-                    $theData = fread($fh, filesize($filepath));
-                } else {
-                    // File Wrangling
-                    exec('sudo cp '.$configfile.' '.$tempfile);
-                    exec('sudo chown www-data:www-data '.$tempfile);
-                    exec('sudo chmod 664 '.$tempfile);
-
-                    // Open the file and read it
-                    $filepath = $tempfile;
-                    $fh = fopen($filepath, 'r');
-                    $theData = fread($fh, filesize($filepath));
                 }
-                fclose($fh);
+
+                $theData = file_exists($tempfile)? file_get_contents($tempfile): "";
 
                 if (strpos($editorname, 'Hosts') !== false) { // if it's a host file edit, update the hostfiles...
                     exec('sudo env FORCE=1 /usr/local/sbin/wpsd-hostfile-update > /dev/null 2>&1 &');
