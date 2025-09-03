@@ -878,7 +878,7 @@ if (!empty($is_paused)) {
                 if (file_exists('/etc/timeserver.disable'))
                     system('sudo rm /etc/timeserver.disable');
                 // reset WPSD software
-                exec('curl -Ls -A "WPSD ConfigPage Resetter" https://wpsd-swd.w0chp.net/WPSD-SWD/WPSD-Scripts/raw/branch/master/reset-wpsd | sudo bash');
+                exec('cd /tmp ; curl -Ls -A "WPSD ConfigPage Resetter" https://wpsd-swd.w0chp.net/WPSD-SWD/WPSD-Scripts/raw/branch/master/reset-wpsd | sudo bash');
                 // reset logs
                 $log_backup_dir = "/home/pi-star/.backup-mmdvmhost-logs/";
                 $log_dir = "/var/log/pi-star/";
