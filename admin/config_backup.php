@@ -244,7 +244,7 @@ if ($_SERVER["PHP_SELF"] == "/admin/config_backup.php") {
 
 				// Complete
 				$output .= "<h3 style='text-align:center'>Configuration Restoration Complete.</h3>\n";
-				$output .= "<p style='text-align:center'><<br><br><a href="/">Go to Dashboard...</p>\n";
+				$output .= "<p style='text-align:center'><<br><br><a href='/'>Go to Dashboard...</a></p>\n";
 			    }
 			    else {
 				$output .= "There was a problem with the upload. Please try again.<br />";
