@@ -227,7 +227,7 @@ $isNewZumInstall = isset($iniData[$section][$key]) && $iniData[$section][$key] =
 		      echo ' <a class="menudashboard" href="/">'.__( 'Dashboard' ).'</a>'."\n";
 		    }
                     if ($_SERVER["PHP_SELF"] !== "/admin/index.php") {
-                        echo '<a class="menuadmin" href="/admin/">'.__( 'Admin' ).'</a>'."\n";
+                        echo '<a class="menuadmin noMob" href="/admin/">'.__( 'Admin' ).'</a>'."\n";
 		    	echo '<a class="menuhwinfo noMob" href="#">SysInfo</a>';
 		        echo '<a class="menusimple noMob" href="/simple/">Simple View</a>';
 		    	echo '<a class="menulive" href="/live/">Live Caller</a>';
@@ -236,7 +236,7 @@ $isNewZumInstall = isset($iniData[$section][$key]) && $iniData[$section][$key] =
 		    	    echo '<a class="menucastmemory noMob" href="/admin/cast/memory-list/">Cast Memory</a>';
 			}
 			echo ' <a class="menuappearance noMob" href="/admin/appearance.php">Appearance</a>'."\n";
-                        echo '<a class="menuprofile noMob" href="/admin/profile_manager.php">Profiles</a>'."\n";
+                        echo '<a class="menuprofile" href="/admin/profile_manager.php">Profiles</a>'."\n";
                     } ?>
 	    	</div>
 		</div>
