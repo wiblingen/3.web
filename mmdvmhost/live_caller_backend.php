@@ -206,10 +206,10 @@ if (!is_numeric($listElem[2])) {
 	fclose($handle);
     }
     $callMatch = explode(",", $callMatch[0]);
-    $name    = sentence_cap(" ", "$callMatch[2] $callMatch[3]");
-    $city    = ucwords_ext( $callMatch[4] );
-    $state   = ucwords_ext( $callMatch[5] );
-    $country = ucwords_ext( $callMatch[6] );
+    $name    = sentence_cap(" ", "$callMatch[2]");
+    $city    = ucwords_ext( $callMatch[3] );
+    $state   = ucwords_ext( $callMatch[4] );
+    $country = ucwords_ext( $callMatch[5] );
     if (strlen($country) > 150) {
 	$country = substr($country, 0, 120) . '...';
     }
