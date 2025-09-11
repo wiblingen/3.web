@@ -1852,51 +1852,63 @@ function dmrGwSetNetStatus($netId, $newState = false) {
 
 function getName($callsign) {
     ini_set('default_socket_timeout', 2);
-    $name = array();
+    
+    $name = ""; // Initialize name as an empty string instead of an array
     $TMP_CALL_NAME = "/tmp/Callsign_Name.txt";
     $cl_api = "https://callook.info/$callsign/json";
-    // check cache first...
+
+    // Check cache first...
     if (file_exists($TMP_CALL_NAME)) {
-        if (strpos($callsign,"-")) {
-            $callsign = substr($callsign,0,strpos($callsign,"-"));
+        if (strpos($callsign, "-")) {
+            $callsign = substr($callsign, 0, strpos($callsign, "-"));
         }
-        $delimiter =" ";
+        $delimiter = " ";
+        $output = [];
         $contents = exec("egrep -m1 '".$callsign.$delimiter."' ".$TMP_CALL_NAME, $output);
+        
         if (count($output) !== 0) {
-            $name = substr($output[0], strpos($output[0],$delimiter));
-            $name = substr($name, strpos($name,$delimiter));
-            return $name;
+            // Explode the cached line to get the name parts
+            $cached_line = explode($delimiter, $output[0]);
+            if (count($cached_line) > 1) {
+                // The name is everything after the callsign
+                $full_name_from_cache = implode(" ", array_slice($cached_line, 1));
+                $first_name_from_cache = explode(" ", $full_name_from_cache)[0];
+                return ucwords(strtolower($first_name_from_cache));
+            }
         }
     }
-    // not in cache...perform lookup, then cache...
+
+    // Not in cache... perform lookup, then cache...
     $fp = fsockopen('ssl://callook.info', '443', $errno, $errstr, 2);
     if ($fp) {
         $options = array(
-            'http'=>array(
-                'method'=>"GET",
-                'header'=>"Accept-language: en\r\n" .
-                          "User-Agent: WPSD; Name Lookup Function - <https://wpsd.radio>\r\n"
+            'http' => array(
+                'method' => "GET",
+                'header' => "Accept-language: en\r\n" .
+                            "User-Agent: WPSD; Name Lookup Function - <https://wpsd.radio>\r\n"
             )
         );
         $context = stream_context_create($options);
         $api_data = file_get_contents($cl_api, false, $context);
         $result = json_decode($api_data);
-        if ($result->status == 'INVALID') { // Check if in NOT in API DB
-            $name = ""; // placeholder for non US/FCC callsigns
-        } else {
+
+        if ($result && isset($result->status) && $result->status == 'INVALID') { // Check if not in API DB
+            $name = ""; // Placeholder for non-US/FCC callsigns
+        } else if ($result && isset($result->name)) {
             $name_full = $result->name; // grab name value from json
             $name_array = explode(' ', $name_full);
-            foreach($name_array as $key => $value) {
-                $name = implode (" ", $name_array);
-            }
-            $name = ucwords(strtolower($name)); // name result is all UPPER. Convert to Camel Case.
+            $first_name = $name_array[0]; // Get the first element (the first name)
+            $name = ucwords(strtolower($first_name)); // Assign the first name to the $name variable
         }
-        // now actaully write the result/non-result to cache..
-        $fp = fopen($TMP_CALL_NAME .'.TMP', 'a');
-        $TMP_STRING = $callsign .' '  .$name;
-        fwrite($fp, $TMP_STRING.PHP_EOL);
+
+        // Now actually write the result/non-result to cache..
+        $fp = fopen($TMP_CALL_NAME . '.TMP', 'a');
+        $TMP_STRING = $callsign . ' ' . $name;
+        fwrite($fp, $TMP_STRING . PHP_EOL);
         fclose($fp);
-        exec('sort ' .$TMP_CALL_NAME.'.TMP' .' ' .$TMP_CALL_NAME .' | uniq  > ' .$TMP_CALL_NAME);
+        exec('sort ' . $TMP_CALL_NAME . '.TMP' . ' ' . $TMP_CALL_NAME . ' | uniq > ' . $TMP_CALL_NAME);
+        return $name; // Return the first name
+        
     } else {
         return _("Unable to connect to Call Sign Lookup API");
     }
