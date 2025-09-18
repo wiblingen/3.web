@@ -2605,9 +2605,9 @@ if (!empty($is_paused)) {
                     $configdmrgateway['DMR Network 3']['Address'] = "127.0.0.1";
                     $configdmrgateway['DMR Network 3']['Port'] = "62033";
                     $configdmrgateway['DMR Network 3']['Local'] = "62034";
-                    $configdmrgateway['DMR Network 3']['TGRewrite0'] = "2,7000001,2,1,999998";
-                    $configdmrgateway['DMR Network 3']['SrcRewrite0'] = "2,1,2,7000001,999998";
-                    $configdmrgateway['DMR Network 3']['PCRewrite0'] = "2,7000001,2,1,999998";
+                    $configdmrgateway['DMR Network 3']['TGRewrite0'] = "2,7000000,2,0,999999";
+                    $configdmrgateway['DMR Network 3']['SrcRewrite0'] = "2,0,2,7000000,999999";
+                    $configdmrgateway['DMR Network 3']['PCRewrite0'] = "2,7000000,2,0,999999";
                     $configdmrgateway['DMR Network 3']['Password'] = '"'."PASSWORD".'"';
                     $configdmrgateway['DMR Network 3']['Location'] = "0";
                     $configdmrgateway['DMR Network 3']['Debug'] = "0";
@@ -3321,7 +3321,11 @@ if (!empty($is_paused)) {
             // Add missing options to DMR2YSF
             if (!isset($configdmr2ysf['YSF Network']['FCSRooms'])) { $configdmr2ysf['YSF Network']['FCSRooms'] = "/usr/local/etc/FCSHosts.txt"; }
             if (!isset($configdmr2ysf['DMR Network']['DefaultDstTG'])) { $configdmr2ysf['DMR Network']['DefaultDstTG'] = "9"; }
-            if (!isset($configdmr2ysf['DMR Network']['TGUnlink'])) { $configdmr2ysf['DMR Network']['TGUnlink'] = "4000"; }
+            if (!isset($configdmr2ysf['DMR Network']['TGUnlink'])) { 
+                $configdmr2ysf['DMR Network']['TGUnlink'] = "0"; 
+            } elseif ($configdmr2ysf['DMR Network']['TGUnlink'] == "4000") {
+                $configdmr2ysf['DMR Network']['TGUnlink'] = "0";
+            }
             if (!isset($configdmr2ysf['DMR Network']['TGListFile'])) { $configdmr2ysf['DMR Network']['TGListFile'] = "/usr/local/etc/TGList_YSF.txt"; }
             $configdmr2ysf['Log']['DisplayLevel'] = "0";
             $configdmr2ysf['Log']['FileLevel'] = "2";
