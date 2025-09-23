@@ -3321,8 +3321,8 @@ if (!empty($is_paused)) {
             // Add missing options to DMR2YSF
             if (!isset($configdmr2ysf['YSF Network']['FCSRooms'])) { $configdmr2ysf['YSF Network']['FCSRooms'] = "/usr/local/etc/FCSHosts.txt"; }
             if (!isset($configdmr2ysf['DMR Network']['DefaultDstTG'])) { $configdmr2ysf['DMR Network']['DefaultDstTG'] = "9"; }
-            if (!isset($configdmr2ysf['DMR Network']['TGUnlink'])) { 
-                $configdmr2ysf['DMR Network']['TGUnlink'] = "0"; 
+            if (!isset($configdmr2ysf['DMR Network']['TGUnlink'])) {
+                $configdmr2ysf['DMR Network']['TGUnlink'] = "0";
             } elseif ($configdmr2ysf['DMR Network']['TGUnlink'] == "4000") {
                 $configdmr2ysf['DMR Network']['TGUnlink'] = "0";
             }
@@ -4206,7 +4206,7 @@ if (!empty($is_paused)) {
                 $dmridCast = '0'.str_pad($dmridCast, 7, '%'); // always 7 chars.
 
                 // Edit the settings string
-                $castSettingsString = "SET{$rpt2Cast}{$rpt1Cast}CQCQCQ%%{$callsignCast}${callSuffixCast}{$dmridCast}{$essidCast}";
+                $castSettingsString = "SET{$rpt2Cast}{$rpt1Cast}CQCQCQ%%{$callsignCast}{$callSuffixCast}{$dmridCast}{$essidCast}";
 
                 // Ensure the total length is always 49 characters
                 $castSettingsString = substr($castSettingsString, 0, 49);
@@ -4704,7 +4704,7 @@ document.querySelector('form').addEventListener('submit', function(e) {
         while (!feof($aprsHostFile)) {
             $aprsHostFileLine = fgets($aprsHostFile);
             $aprsHost = preg_split('/:/', $aprsHostFileLine);
-            if ((strpos($aprsHost[0], ';') === FALSE ) && ($aprsHost[0] != '')) {
+            if ((strpos($aprsHost[0], ';') === FALSE ) && ($aprsHost[0] != '') && ($aprsHost[0] != '#')) {
                 if ($testAPRSHost == $aprsHost[0]) { echo "      <option value=\"$aprsHost[0]\" selected=\"selected\">$aprsHost[0]</option>\n"; }
                 else { echo "      <option value=\"$aprsHost[0]\">$aprsHost[0]</option>\n"; }
             }
@@ -6020,7 +6020,7 @@ $ysfHosts = fopen("/usr/local/etc/YSFHosts.txt", "r"); ?>
       </td>
         <td align="left">
           <i class="fa fa-exclamation-circle"></i>
-            <?php 
+            <?php
                 if ($custNetAutoRewrites) {
                     echo $configdmrgateway['General']['Primary'] != "6"?
                         'Uses "9" talkgroup prefix':
