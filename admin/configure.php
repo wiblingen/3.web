@@ -729,7 +729,7 @@ $is_paused = glob('/etc/*_paused');
 $repl_str = array('/\/etc\//', '/_paused/');
 $paused_modes = preg_replace($repl_str, '', $is_paused);
 
-if (!empty($is_paused)) {
+if (!empty($is_paused) && (!isset($_GET['force'])) ) {
     // HTML output starts here
     echo '<div class="contentwide">
               <div class="divTable">
@@ -4280,7 +4280,7 @@ if (!empty($is_paused)) {
                 system($rollCastMode);
             }
             exec('sudo wpsd-services start > /dev/null 2>/dev/null &');
-            exec('sudo .wpsd-slipstream-tasks > /dev/null 2>/dev/null &');
+            exec('sudo systemctl start wpsd-running-tasks.service > /dev/null 2>/dev/null &');
 
             unset($_POST);
             echo '<script type="text/javascript">window.location=window.location;</script>';
@@ -4992,6 +4992,7 @@ document.querySelector('form').addEventListener('submit', function(e) {
     ?>
     </tr>
     <?php } ?>
+    <?php if (isDVmegaCast() == 0) { // Begin DVMega Cast logic... ?>
     <tr>
     <th class='config_head' colspan="3">Other MMDVM Modem Options</th>
     </tr>
@@ -5019,10 +5020,15 @@ document.querySelector('form').addEventListener('submit', function(e) {
         <i class="fa fa-question-circle"></i> Enabling CW ID will periodically have the modem TX your callsign via CW for identification.
     </td>
     </tr>
+    <?php } // End DVMega Cast logic  ?>
     </table>
 
     <br /><br />
 
+
+    <?php if (isDVmegaCast() == 1) { // Begin DVMega Cast logic... ?>
+    <input type="hidden" name="mmdvmDisplayType" value="CAST" />
+    <?php } else { ?>
     <h2 class="ConfSec">MMDVMHost/Modem Display Configuration</h2>
     <input type="hidden" name="oledScreenSaverEnable" value="ON" />
     <input type="hidden" name="oledScrollEnable" value="OFF" />
@@ -5034,10 +5040,6 @@ document.querySelector('form').addEventListener('submit', function(e) {
     <tr>
     <td align="left"><a class="tooltip2" href="#"><?php echo __( 'MMDVM Display Type' );?>:<span><b>Display Type</b>Choose your display type, if you have one.</span></a></td>
     <td align="left" colspan="2">
-        <?php if (isDVmegaCast() == 1) { // Begin DVMega Cast logic... ?>
-            <input type="hidden" name="mmdvmDisplayType" value="CAST" />
-            <div>DVMega-CAST Built-In Display <small>(Cannot be changed)</small></div>
-        <?php } else { ?>
         <select name="mmdvmDisplayType" onchange="handleDisplayPortState()">
             <option <?php if (($configmmdvm['General']['Display'] == "None") || ($configmmdvm['General']['Display'] == "") ) {echo 'selected="selected" ';}; ?>value="None">None</option>
             <option <?php if (($configmmdvm['General']['Display'] == "OLED") && ($configmmdvm['OLED']['Type'] == "3")) {echo 'selected="selected" ';}; ?>value="OLED3">OLED Type 3 (0.96" screen)</option>
@@ -5048,9 +5050,7 @@ document.querySelector('form').addEventListener('submit', function(e) {
             <option <?php if ($configmmdvm['General']['Display'] == "HD44780") {echo 'selected="selected" ';}; ?>value="HD44780">HD44780</option>
             <option <?php if ($configmmdvm['General']['Display'] == "TFT Serial") {echo 'selected="selected" ';}; ?>value="TFT Serial">TFT Serial</option>
             <option <?php if ($configmmdvm['General']['Display'] == "LCDproc") {echo 'selected="selected" ';}; ?>value="LCDproc">LCDproc</option>
-            <?php } // End DVMega Cast logic ?>
         </select>
-            <?php if (isDVmegaCast() == 0) { // Begin DVMega Cast logic... ?>
             <b>Port:</b> <select name="mmdvmDisplayPort">
             <?php
             if (($configmmdvm['General']['Display'] == "None") || ($configmmdvm['General']['Display'] == "")) {
@@ -5142,10 +5142,11 @@ document.querySelector('form').addEventListener('submit', function(e) {
            <label for="oledInvert0">Disabled</label>
         </td>
     </tr>
-    </td></tr><?php } // End DVMega Cast logic  ?>
+    </td></tr>
     </table>
 
     <br /><br />
+    <?php } // End DVMega Cast logic  ?>
 
     <?php } ?>
 
@@ -6525,6 +6526,7 @@ $p25Hosts = fopen("/usr/local/etc/P25Hosts.txt", "r");
 
 <?php } ?>
 
+<?php if (isDVmegaCast() == 0) { // Begin DVMega Cast logic... ?>
 <?php if (file_exists('/etc/dstar-radio.mmdvmhost')) { ?>
     <h2 class="ConfSec">Node Access Control</h2>
     <table>
@@ -6557,6 +6559,7 @@ $p25Hosts = fopen("/usr/local/etc/P25Hosts.txt", "r");
     <br /><br />
 
 <?php } ?>
+<?php }  // End DVMega Cast Logic?>
 
     <h2 class="ConfSec"><?php echo __( 'Firewall Configuration' );?></h2>
     <table>
