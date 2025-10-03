@@ -2605,9 +2605,9 @@ if (!empty($is_paused) && (!isset($_GET['force'])) ) {
                     $configdmrgateway['DMR Network 3']['Address'] = "127.0.0.1";
                     $configdmrgateway['DMR Network 3']['Port'] = "62033";
                     $configdmrgateway['DMR Network 3']['Local'] = "62034";
-                    $configdmrgateway['DMR Network 3']['TGRewrite0'] = "2,7000001,2,1,999998";
-                    $configdmrgateway['DMR Network 3']['SrcRewrite0'] = "2,1,2,7000001,999998";
-                    $configdmrgateway['DMR Network 3']['PCRewrite0'] = "2,7000001,2,1,999998";
+                    $configdmrgateway['DMR Network 3']['TGRewrite0'] = "2,7000000,2,0,999999";
+                    $configdmrgateway['DMR Network 3']['SrcRewrite0'] = "2,0,2,7000000,999999";
+                    $configdmrgateway['DMR Network 3']['PCRewrite0'] = "2,7000000,2,0,999999";
                     $configdmrgateway['DMR Network 3']['Password'] = '"'."PASSWORD".'"';
                     $configdmrgateway['DMR Network 3']['Location'] = "0";
                     $configdmrgateway['DMR Network 3']['Debug'] = "0";
@@ -3321,7 +3321,11 @@ if (!empty($is_paused) && (!isset($_GET['force'])) ) {
             // Add missing options to DMR2YSF
             if (!isset($configdmr2ysf['YSF Network']['FCSRooms'])) { $configdmr2ysf['YSF Network']['FCSRooms'] = "/usr/local/etc/FCSHosts.txt"; }
             if (!isset($configdmr2ysf['DMR Network']['DefaultDstTG'])) { $configdmr2ysf['DMR Network']['DefaultDstTG'] = "9"; }
-            if (!isset($configdmr2ysf['DMR Network']['TGUnlink'])) { $configdmr2ysf['DMR Network']['TGUnlink'] = "4000"; }
+            if (!isset($configdmr2ysf['DMR Network']['TGUnlink'])) {
+                $configdmr2ysf['DMR Network']['TGUnlink'] = "0";
+            } elseif ($configdmr2ysf['DMR Network']['TGUnlink'] == "4000") {
+                $configdmr2ysf['DMR Network']['TGUnlink'] = "0";
+            }
             if (!isset($configdmr2ysf['DMR Network']['TGListFile'])) { $configdmr2ysf['DMR Network']['TGListFile'] = "/usr/local/etc/TGList_YSF.txt"; }
             $configdmr2ysf['Log']['DisplayLevel'] = "0";
             $configdmr2ysf['Log']['FileLevel'] = "2";
@@ -4202,7 +4206,7 @@ if (!empty($is_paused) && (!isset($_GET['force'])) ) {
                 $dmridCast = '0'.str_pad($dmridCast, 7, '%'); // always 7 chars.
 
                 // Edit the settings string
-                $castSettingsString = "SET{$rpt2Cast}{$rpt1Cast}CQCQCQ%%{$callsignCast}${callSuffixCast}{$dmridCast}{$essidCast}";
+                $castSettingsString = "SET{$rpt2Cast}{$rpt1Cast}CQCQCQ%%{$callsignCast}{$callSuffixCast}{$dmridCast}{$essidCast}";
 
                 // Ensure the total length is always 49 characters
                 $castSettingsString = substr($castSettingsString, 0, 49);
@@ -4700,7 +4704,7 @@ document.querySelector('form').addEventListener('submit', function(e) {
         while (!feof($aprsHostFile)) {
             $aprsHostFileLine = fgets($aprsHostFile);
             $aprsHost = preg_split('/:/', $aprsHostFileLine);
-            if ((strpos($aprsHost[0], ';') === FALSE ) && ($aprsHost[0] != '')) {
+            if ((strpos($aprsHost[0], ';') === FALSE ) && ($aprsHost[0] != '') && ($aprsHost[0] != '#')) {
                 if ($testAPRSHost == $aprsHost[0]) { echo "      <option value=\"$aprsHost[0]\" selected=\"selected\">$aprsHost[0]</option>\n"; }
                 else { echo "      <option value=\"$aprsHost[0]\">$aprsHost[0]</option>\n"; }
             }
@@ -6017,7 +6021,7 @@ $ysfHosts = fopen("/usr/local/etc/YSFHosts.txt", "r"); ?>
       </td>
         <td align="left">
           <i class="fa fa-exclamation-circle"></i>
-            <?php 
+            <?php
                 if ($custNetAutoRewrites) {
                     echo $configdmrgateway['General']['Primary'] != "6"?
                         'Uses "9" talkgroup prefix':
