@@ -3035,7 +3035,7 @@ if (!empty($is_paused) && (!isset($_GET['force'])) ) {
             // Set the Nextion Idle Brightness
             if (isset($_POST['idleBrightness']) && is_numeric($_POST['idleBrightness'])) {
                 $newIdleBrightness = intval($_POST['idleBrightness']);
-                if ($newIdleBrightness >= 10 && $newIdleBrightness <= 100) {
+                if ($newIdleBrightness >= 0 && $newIdleBrightness <= 100) {
                     $configmmdvm['Nextion']['IdleBrightness'] = $newIdleBrightness;
                 }
             }
@@ -5105,7 +5105,7 @@ document.querySelector('form').addEventListener('submit', function(e) {
             <option <?php if ($configmmdvm['Nextion']['ScreenLayout'] == "4") {echo 'selected="selected" ';}; ?>value="ON7LDSL3HS">ON7LDS L3 HS</option>
             </select>
             <br /><br /> <b>Idle Brightness:</b>
-            <input type="range" id="idleBrightness" name="idleBrightness" min="10" max="100" step="10" value="<?php echo isset($configmmdvm['Nextion']['IdleBrightness']) ? $configmmdvm['Nextion']['IdleBrightness'] : '20'; ?>" oninput="this.nextElementSibling.value = this.value + '%'" />
+            <input type="range" id="idleBrightness" name="idleBrightness" min="0" max="100" step="5" value="<?php echo isset($configmmdvm['Nextion']['IdleBrightness']) ? $configmmdvm['Nextion']['IdleBrightness'] : '20'; ?>" oninput="this.nextElementSibling.value = this.value + '%'" />
             <output><?php echo isset($configmmdvm['Nextion']['IdleBrightness']) ? $configmmdvm['Nextion']['IdleBrightness'] : '20'; ?>%</output>
         </td>
     </tr>
