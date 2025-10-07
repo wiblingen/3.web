@@ -4704,7 +4704,7 @@ document.querySelector('form').addEventListener('submit', function(e) {
         while (!feof($aprsHostFile)) {
             $aprsHostFileLine = fgets($aprsHostFile);
             $aprsHost = preg_split('/:/', $aprsHostFileLine);
-            if ((strpos($aprsHost[0], ';') === FALSE ) && ($aprsHost[0] != '') && ($aprsHost[0] != '#')) {
+            if ((strpos($aprsHost[0], ';') === FALSE ) && (strpos($aprsHost[0], '#') === FALSE) && ($aprsHost[0] != '')) {
                 if ($testAPRSHost == $aprsHost[0]) { echo "      <option value=\"$aprsHost[0]\" selected=\"selected\">$aprsHost[0]</option>\n"; }
                 else { echo "      <option value=\"$aprsHost[0]\">$aprsHost[0]</option>\n"; }
             }
