@@ -57,7 +57,7 @@ for ($i = 0;  ($i <= 0); $i++) { //Last 20  calls
             if (is_numeric($listElem[2]) !== FALSE) {
 		if ($listElem[2] > 9999) {
                     $callsign = "<a href=\"".$idLookupUrl.$listElem[2]."\" target=\"_blank\">$listElem[2]</a>";
-		} else { 
+		} else {
                     $callsign = $listElem[2];
 		}
 	    } elseif (strpos($listElem[2], "openSPOT") !== FALSE) {
@@ -76,7 +76,7 @@ for ($i = 0;  ($i <= 0); $i++) { //Last 20  calls
             }
 
 	    $source = $listElem[5];
-	
+
 	    if ($listElem[6] == null) {
 		// Live duration
 		$utc_time = $listElem[0];
@@ -119,7 +119,7 @@ for ($i = 0;  ($i <= 0); $i++) { //Last 20  calls
 	    }
 
 	    $mode = str_replace("Slot ", "TS", $mode);
-			
+
 	    if (!is_numeric($listElem[2])) {
         	$searchCall = $listElem[2];
         	$callMatch = array();
@@ -129,7 +129,7 @@ for ($i = 0;  ($i <= 0); $i++) { //Last 20  calls
 		    $handle = @fopen("/usr/local/etc/stripped.csv", "r");
 		}
         	if ($handle)
-        	{ 
+        	{
                     while (!feof($handle))
                     {
                 	$buffer = fgets($handle);
@@ -144,15 +144,15 @@ for ($i = 0;  ($i <= 0); $i++) { //Last 20  calls
 		}
 		$callMatch = explode(",", $callMatch[0]);
 		$name    = sentence_cap(" ", "$callMatch[2]");
-		$city    = ucwords_ext( $callMatch[3] );
-		$state   = ucwords_ext( $callMatch[4] );
-		$country = ucwords_ext( $callMatch[5] );
+		$city    = ucwords_ext( $callMatch[4] );
+		$state   = ucwords_ext( $callMatch[5] );
+		$country = ucwords_ext( $callMatch[6] );
 		if(strpos($country, "United States") !== false) {
 		   $country = str_replace("United States", "USA", $country);
 		}
 		if (strlen($country) > 150) {
 		    $country = substr($country, 0, 120) . '...';
-		}	
+		}
 		if (empty($callMatch[0])) {
 		    $name = getName($listElem[2]);
 	    	    // init geo/flag class for country name as fallback
@@ -266,8 +266,8 @@ for ($i = 0;  ($i <= 0); $i++) { //Last 20  calls
 		}
 		if (!empty($state)) {
 			echo $state . ", ";
-		} if (!empty($country)) { 
-			echo $country; 
+		} if (!empty($country)) {
+			echo $country;
 		} ?></td>
       <td style="font-size:1.3em;"><?php echo $mode ?? ' '; ?></td>
       <td style="font-size:1.3em;"><?php echo $target ?? ' '; ?></td>
