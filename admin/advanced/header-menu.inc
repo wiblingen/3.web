@@ -116,9 +116,10 @@
 			<li class="subs"><a href="fulledit_rssidat.php">RSSI Data</a></li>
 		    </ul>
 		</li>
-		
+
 		<li class="has-subs"><a href="#">Hosts File Editors</a>
 		    <ul class="dropdown">
+			<li class="subs"><a href="fulledit_hosts_APRS_Hosts.php">APRS Hosts</a></li>
 			<li class="subs"><a href="fulledit_hosts_DCS_Hosts.php">DCS Hosts</a></li>
 			<li class="subs"><a href="fulledit_hosts_DExtra_Hosts.php">DExtra Hosts</a></li>
 			<li class="subs"><a href="fulledit_hosts_DPlus_Hosts.php">DPlus Hosts</a></li>
@@ -129,7 +130,7 @@
 			<li class="subs"><a href="fulledit_hosts_YSF_Hosts.php">YSF Hosts</a></li>
 		    </ul>
 		</li>
-			
+
 		<li class="has-subs"><a href="#">Tools</a>
 		    <ul class="dropdown">
 			<!-- Services Sub -->
@@ -144,7 +145,7 @@
 			<li class="subs"><a href="ssh_access.php">SSH Access</a></li>
 			<li class="subs"><a href="jitter_test.php">DMR Jitter Test</a></li>
 			<li class="subs"><a href="calibration.php">MMDVMHost Calibration</a></li>
-			<?php if(isDVmegaCast() == 1) { // Begin DVmega Cast logic... ?>	
+			<?php if(isDVmegaCast() == 1) { // Begin DVmega Cast logic... ?>
 			<li class="subs"><a href="/admin/cast/cast-firmware/">DVMega Cast Upgrade Utility</a></li>
 			<?php } else { // end DVmega cast logic ?>
 			<li class="subs"><a href="modem_fw_upgrade.php">Modem Firmware Upgrade</a></li>
