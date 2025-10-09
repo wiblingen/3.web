@@ -119,7 +119,13 @@
 
 		<li class="has-subs"><a href="#">Hosts File Editors</a>
 		    <ul class="dropdown">
-			<li class="subs"><a href="fulledit_hosts_APRS_Hosts.php">APRS Hosts</a></li>
+			<!-- APRS Sub -->
+			<li class="subs has-subs"><a href="#">APRS</a>
+			    <ul class="dropdown">
+				<li class="subs"><a href="fulledit_hosts_APRS_Hosts.php">APRS Hosts</a></li>
+				<li class="subs"><a href="fulledit_hosts_APRS_Servers.php">APRS Servers</a></li>
+			    </ul>
+			</li>
 			<li class="subs"><a href="fulledit_hosts_DCS_Hosts.php">DCS Hosts</a></li>
 			<li class="subs"><a href="fulledit_hosts_DExtra_Hosts.php">DExtra Hosts</a></li>
 			<li class="subs"><a href="fulledit_hosts_DPlus_Hosts.php">DPlus Hosts</a></li>
