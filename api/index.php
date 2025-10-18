@@ -6,13 +6,13 @@
 //
 // Returns the n most-recent transmissions based on `limit` query string
 // parameter, up to the maximum in the existing $lastHeard array...
-//   e.g. http://foo-bar/api/?limit=10
+//   e.g. http://wpsd.local/api/?limit=10
 //
 */
 
-include_once $_SERVER['DOCUMENT_ROOT'].'/config/config.php';          // MMDVMDash Config
-include_once $_SERVER['DOCUMENT_ROOT'].'/mmdvmhost/tools.php';        // MMDVMDash Tools
-include_once $_SERVER['DOCUMENT_ROOT'].'/mmdvmhost/functions.php';    // MMDVMDash Functions
+include_once $_SERVER['DOCUMENT_ROOT'].'/config/config.php';
+include_once $_SERVER['DOCUMENT_ROOT'].'/mmdvmhost/tools.php';
+include_once $_SERVER['DOCUMENT_ROOT'].'/mmdvmhost/functions.php';
 
 header('Content-type: application/json');
 $json_response = array();
