@@ -114,6 +114,7 @@
 			</li>
 			<li class="subs"><a href="fulledit_wifi.php">WiFi</a></li>
 			<li class="subs"><a href="fulledit_rssidat.php">RSSI Data</a></li>
+			<li class="subs"><a href="fulledit_cron.php">Cron</a></li>
 		    </ul>
 		</li>
 
