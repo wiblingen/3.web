@@ -16,13 +16,15 @@ $CALL = $_SESSION['WPSDrelease']['WPSD']['Callsign'];
 
 	I am hoping the logic below helps
 */
-$INVALID = ["206", "SHERIFF", "CALLSIGN", "SCIROCCO", "SCIROCCM", "TEST"]; // real-life examples
+$INVALID = ["1234567", "206", "SHERIFF", "CALLSIGN", "SCIROCCO", "SCIROCCM", "TEST", "LINK"]; // real-life examples
 $INVALID_REASON = "";
 $CALL = $CALL ?? "";
 $CALL_UPPER = strtoupper($CALL);
 $LEN = strlen($CALL_UPPER);
 if ($CALL === "") {
-    // Do nothhing
+    // Do nothing
+} else if (!preg_match('/^[A-Z0-9]+$/', $CALL_UPPER)) {
+    $INVALID_REASON = "ISSUE: Call contains non-alphanumeric chars";
 } else if ($LEN < 3) {
     $INVALID_REASON = "ISSUE: Call less than 3 chars";
 } else if ($LEN == 3) {
@@ -32,7 +34,7 @@ if ($CALL === "") {
 } else if ($LEN > 7) {
     $INVALID_REASON = "ISSUE: Call more than 7 chars";
 } else {
-    // This handles lengths 4, 5, 6, and 7
+    // This handles lengths 4, 5, 6, and 7 that are purely alphanumeric
     if (!preg_match('/[0-9]/', $CALL_UPPER)) {
         $INVALID_REASON = "ISSUE: Invalid call (no digit)";
     } else {
