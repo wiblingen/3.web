@@ -219,7 +219,7 @@ $isNewZumInstall = isset($iniData[$section][$key]) && $iniData[$section][$key] =
 		  </div>
 		  <?php if ($_SERVER["PHP_SELF"] == "/admin/index.php") {
 		      echo ' <a class="menuconfig" href="/admin/configure.php">'.__( 'Configuration' ).'</a>';
-		      echo ' <a class="menuupdate noMob" href="/admin/update.php">'.__( 'WPSD Update' ).'</a>'."\n";
+		      echo ' <a class="menuupdate noMob" href="/admin/update.php">'.__( 'aktualizace' ).'</a>'."\n";
 		      echo ' <a class="menuadvanced noMob" href="/admin/advanced/">Advanced</a>'."\n";
 		      echo ' <a class="menupower" href="/admin/power.php">'.__( 'Power' ).'</a>'."\n";
 		      echo ' <a class="menusysinfo noMob" href="/admin/sysinfo.php">System Details</a>'."\n";
